@@ -223,7 +223,7 @@ Because this is a retrospective migration of work that already exists in source,
 | ID | Type | Description | Owner | Due/status |
 |---|---|---|---|---|
 | `TD-BZS-001` | risk | Existing commits show implementation, but no fresh build, integration, E2E, or tenant-isolation evidence is attached. | BZS engineering maintainers | Open |
-| `TD-BZS-002` | decision | Current Angular 19 and .NET 8 are retained only as migration posture; target is Angular 21/.NET 10. | BZS engineering maintainers | Review by 2026-10-30 |
+| `TD-BZS-002` | decision | Current Angular 19 and .NET 8 are retained only as migration posture; target is Angular 22/.NET 10. Angular upgrades proceed one major at a time. | BZS engineering maintainers | Review by 2026-10-30 |
 | `TD-BZS-003` | decision | Local standards conflict with central guidance on RxJS `EMPTY`, focus outlines, tenant cascade deletion, and CORS/tenant enforcement. | BZS engineering maintainers | ADR/spec update required |
 
 ## Completion Evidence

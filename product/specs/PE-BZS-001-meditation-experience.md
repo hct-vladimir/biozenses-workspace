@@ -131,7 +131,7 @@ Then the API returns five Spanish phrases, generating once and reusing the cache
 | `R-001` | Security | Premium and tenant enforcement are not yet covered by fresh integration evidence | BZS engineering maintainers | Corrective implementation and tests before acceptance |
 | `R-002` | Provider | LLM availability, malformed output, and cost can affect the Premium journey | BZS product/engineering maintainers | Validate output, cache valid results, define retry/cost limits by 2026-10-30 |
 | `R-003` | Accessibility | Continuous motion, audio, and focus suppression can exclude users | BZS web maintainers | Keyboard, visible-focus, audio-control, and reduced-motion acceptance evidence |
-| `R-004` | Platform | Angular 19 and .NET 8 are migration posture, not the selected supported end state | BZS engineering maintainers | Migrate toward Angular 21 and .NET 10; review by 2026-10-30 |
+| `R-004` | Platform | Angular 19 and .NET 8 are migration posture, not the selected supported end state | BZS engineering maintainers | Migrate sequentially toward Angular 22 and migrate to .NET 10; review by 2026-10-30 |
 
 ## Rollout
 

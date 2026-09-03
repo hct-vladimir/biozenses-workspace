@@ -9,7 +9,7 @@ product:
 
 workspace:
   remote: https://github.com/hct-vladimir/biozenses-workspace.git
-  remote_status: planned_or_unconfirmed
+  remote_status: confirmed
   default_branch: main
   file: biozenses.code-workspace
 
@@ -25,7 +25,7 @@ framework:
     - STD-MULTITENANCY
     - PROFILE-IMMERSIVE-WELLNESS
   target_profiles:
-    - PROFILE-ANGULAR-21
+    - PROFILE-ANGULAR-22
     - PROFILE-DOTNET-10
 
 stack_posture:
@@ -34,7 +34,7 @@ stack_posture:
     backend: .NET 8 (temporary legacy posture, PROFILE-DOTNET-8)
     database: PostgreSQL
   target:
-    frontend: PROFILE-ANGULAR-21
+    frontend: PROFILE-ANGULAR-22
     backend: PROFILE-DOTNET-10
     database: STD-POSTGRESQL
     tenancy: STD-MULTITENANCY
