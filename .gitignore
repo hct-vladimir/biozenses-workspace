@@ -1,0 +1,38 @@
+# Independent implementation repositories
+/biozenses-web/
+/biozenses-api/
+/biozenses-db/
+
+# Local framework resolution
+/.saas/framework/
+/.saas/local.json
+
+# Node tooling
+node_modules/
+.npm/
+coverage/
+dist/
+out/
+.cache/
+.tmp/
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# IDE and operating system files
+.idea/
+.vs/
+*.suo
+*.user
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary editor files
+*.bak
+*.tmp
+*~

@@ -1,0 +1,65 @@
+name: Validate Biozenses workspace
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FRAMEWORK_REPOSITORY: hct-vladimir/saas-engineering-framework
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Resolve framework revision
+        id: framework
+        shell: bash
+        run: |
+          framework_ref="$(node --input-type=module -e "import fs from 'node:fs'; import YAML from 'yaml'; const lock = YAML.parse(fs.readFileSync('framework-lock.yaml', 'utf8')); process.stdout.write(lock.framework.ref === 'unreleased' ? 'main' : lock.framework.ref);")"
+          framework_commit="$(node --input-type=module -e "import fs from 'node:fs'; import YAML from 'yaml'; const lock = YAML.parse(fs.readFileSync('framework-lock.yaml', 'utf8')); process.stdout.write(lock.framework.commit);")"
+          echo "ref=$framework_ref" >> "$GITHUB_OUTPUT"
+          echo "commit=$framework_commit" >> "$GITHUB_OUTPUT"
+
+      - name: Check out SaaS framework
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.SAAS_FRAMEWORK_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "Missing repository secret SAAS_FRAMEWORK_TOKEN."
+            exit 1
+          fi
+
+          gh repo clone "$FRAMEWORK_REPOSITORY" "$RUNNER_TEMP/saas-framework" -- --depth 1 --branch "${{ steps.framework.outputs.ref }}"
+          mkdir -p .saas
+          ln -s "$RUNNER_TEMP/saas-framework" .saas/framework
+
+      - name: Verify locked framework commit
+        shell: bash
+        run: |
+          locked_commit="${{ steps.framework.outputs.commit }}"
+          actual_commit="$(git -C .saas/framework rev-parse HEAD)"
+
+          if [[ "$locked_commit" != "unreleased" && "$actual_commit" != "$locked_commit" ]]; then
+            echo "Framework commit mismatch: expected $locked_commit, resolved $actual_commit."
+            exit 1
+          fi
+
+      - name: Validate workspace
+        run: npm run validate

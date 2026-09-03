@@ -1,0 +1,10 @@
+{
+  "folders": [
+    { "name": "BZS Product", "path": "product" },
+    { "name": "BZS Engineering", "path": "engineering" },
+    { "name": "BZS Web", "path": "biozenses-web" },
+    { "name": "BZS API", "path": "biozenses-api" },
+    { "name": "BZS DB", "path": "biozenses-db" },
+    { "name": "SaaS Framework", "path": ".saas/framework" }
+  ]
+}
