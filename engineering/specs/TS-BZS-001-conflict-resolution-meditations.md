@@ -2,7 +2,7 @@
 id: TS-BZS-001
 type: technical-specification
 spec_id: TS-BZS-001
-version: 0.4.0
+version: 0.5.0
 status: In Delivery
 change_type: feature
 owners:
@@ -23,14 +23,14 @@ implementation_refs:
   - biozenses-api@e9b26c4c04092b2cc5af7f541c6cf38fe7bf4d34
   - biozenses-db@c4907d383f0c44e581a27b2f4e27a3867c868d72
 created: 2026-09-02
-last_reviewed: 2026-09-09
+last_reviewed: 2026-09-10
 ---
 
 # TS-BZS-001: Conflict Resolution Meditation Experience
 
 ## Summary
 
-Define the cross-repository contract for the `/meditations` experience: freemium somatic breathing and ambient audio, plus a Premium-only personalized resolution script generated from an analysis record owned by the authenticated user and cached in PostgreSQL. The original frontend-local spec has been centralized here; existing commits provide static implementation evidence only. The workspace pre-spec decision is single-tenant, multi-user; this documentation update does not make the existing repositories conform to it.
+Define the cross-repository contract for the `/meditations` experience: freemium somatic breathing and ambient audio, plus a Premium-only personalized resolution script generated from an analysis record owned by the authenticated user and cached in PostgreSQL. The original frontend-local spec has been centralized here; existing commits provide static implementation evidence only. The workspace product decision is single-tenant and multi-user. The next persistence redesign uses a clean schema because no production or retained shared data exists; this specification does not itself implement that reset.
 
 ## Source Product Requirements
 
@@ -43,7 +43,7 @@ Define the cross-repository contract for the `/meditations` experience: freemium
 
 | Boundary | Observed evidence | Confidence |
 |---|---|---|
-| Database | `biozenses-db@c4907d3`; modular table, consolidated script, and migration mention `resolution_script`. | Observed by static inspection; database execution not run |
+| Database | `biozenses-db@c4907d3`; modular table, consolidated script, and a preproduction migration artifact mention `resolution_script`. | Observed by static inspection; only the fresh schema remains a target for the upcoming clean redesign |
 | API | `biozenses-api@e9b26c4`; meditation command/handler and controller exist. | Observed by static inspection; authorization/ownership integration not executed; inherited tenant assumptions remain unreviewed |
 | Frontend | `biozenses-web@bc0c285`; routed meditation feature and typed service calls exist. | Observed by static inspection; build/E2E not run |
 
@@ -76,13 +76,13 @@ flowchart LR
     A --> L["LLM provider when cache is empty"]
 ```
 
-The database repository is authoritative for schema. The API owns authorization and user-ownership/data-scope checks. The frontend owns presentation and calls typed services. The MVP has no organization, membership, tenant-switching, or cross-user collaboration contract. The implementation repositories retain inherited multitenant concepts as debt for a later migration. Product and technical intent remain in the parent workspace.
+The database repository is authoritative for schema. The API owns authorization and user-ownership/data-scope checks. The frontend owns presentation and calls typed services. The MVP has no organization, membership, tenant-switching, or cross-user collaboration contract. The coordinated persistence redesign may replace inherited multitenant concepts directly; no legacy compatibility or local-data preservation is required. Product and technical intent remain in the parent workspace.
 
 ## Contract Changes
 
 ### Database
 
-Add nullable `text` column `public.analysis_records.resolution_script`, containing a serialized JSON object with a `phrases` string array. The modular definition, consolidated fresh-install script, and ordered migration must remain synchronized.
+The clean schema includes nullable `text` column `public.analysis_records.resolution_script`, containing a serialized JSON object with a `phrases` string array. The modular definition and consolidated fresh-install script must remain synchronized; no ordered migration is required during the preproduction clean-reset phase.
 
 ### API
 
@@ -130,7 +130,7 @@ OpenAI/provider configuration remains environment-specific and is not changed by
 - Authorization: only Premium users may generate personalized scripts.
 - Ownership: the requested analysis record must belong to the authenticated user's profile.
 - Data scope: authenticated-user ownership is enforced server-side; owner identifiers from the request body are never authoritative, and out-of-scope denial must be tested.
-- Optional multitenancy: `STD-MULTITENANCY` is not adopted for this MVP. Existing tenant/organization/membership concepts in implementation repositories are inherited debt and require a later migration Technical Spec.
+- Optional multitenancy: `STD-MULTITENANCY` is not adopted for this MVP. The clean-redesign Technical Spec may remove existing tenant/organization/membership concepts directly, without compatibility paths or preservation of disposable local data.
 - Sensitive data: symptoms and generated text are sensitive wellness data; do not place payloads or secrets in logs or evidence.
 
 ## Failure And Recovery
@@ -194,7 +194,7 @@ Evidence: provider spy plus database integration test.
 
 | Task | Repository/path | Goal and deliverables | Contract/rules | Depends on | Satisfies | Verification |
 |---|---|---|---|---|---|---|
-| `TASK-001` | `biozenses-db` | Keep modular DDL, consolidated schema, and migration aligned for `resolution_script`. | Database contract; ownership/data-scope integrity | None | `TAC-004, TAC-005` | Fresh schema, migration, drift, constraints |
+| `TASK-001` | `biozenses-db` | Keep modular DDL and the consolidated clean schema aligned for `resolution_script`. | Database contract; ownership/data-scope integrity | None | `TAC-004, TAC-005` | Fresh schema, drift, constraints |
 | `TASK-002` | `biozenses-api` | Map the column, expose tier, enforce Premium/user-ownership rules, and return stable errors. | API contract; `404` disclosure rule | `TASK-001` | `TAC-003, TAC-004, TAC-005` | Build, unit, API integration, ownership tests |
 | `TASK-003` | `biozenses-web` | Consume contracts and provide breathing, audio, teleprompter, paywall, focus, reduced-motion, loading, and error states. | Frontend contract; accessibility | `TASK-002` | `TAC-001, TAC-002` | Build, component/accessibility, critical journey |
 | `TASK-004` | all repositories | Run cross-repository contract and end-to-end verification; record evidence before closure. | All contracts and product acceptance | `TASK-001, TASK-002, TASK-003` | `PAC-001, PAC-002` | E2E/manual local journey and evidence record |
@@ -203,21 +203,21 @@ Evidence: provider spy plus database integration test.
 
 ```text
 Targeted: repository-native build and focused tests where dependencies are available.
-Regression: web build/tests; API build/tests; database fresh-schema and migration checks.
+Regression: web build/tests; API build/tests; clean database bootstrap and generated-model checks.
 Contract/schema: compare API mapping and database DDL; exercise ownership/authorization boundaries. No tenant-isolation evidence is claimed.
 Manual journey: local user breathing, non-Premium paywall, Premium generation, cache reuse, keyboard focus, and reduced motion.
 ```
 
-No commands were run for this migration beyond static inspection and workspace metadata validation; evidence remains E1.
+No database commands were run for this retrospective documentation work beyond static inspection and workspace metadata validation; evidence remains E1.
 
-Because this is a retrospective migration of work that already exists in source, `In Delivery` records incomplete verification rather than fresh authorization to continue feature implementation. New behavior changes wait for `PE-BZS-001` refinement and resolution of its blocking product decisions.
+Because this is retrospective centralization of work that already exists in source, `In Delivery` records incomplete verification rather than fresh authorization to continue feature implementation. New behavior changes wait for `PE-BZS-001` refinement and resolution of its blocking product decisions.
 
 ## Rollout And Rollback
 
-- Compatibility: additive nullable column and backward-compatible response field while clients migrate.
-- Deployment order: database migration, API contract/behavior, frontend consumer, then integrated verification.
+- Compatibility: no database backward compatibility is required before the first retained baseline; API/frontend contract changes remain coordinated.
+- Delivery order: clean database schema, generated API model and application behavior, frontend consumer, then integrated verification.
 - Exposure: local test workspace only; no production rollout is authorized.
-- Rollback/recovery: remove feature exposure and follow the database migration recovery plan after explicit approval.
+- Rollback/recovery: recreate the disposable local database from the last accepted clean schema and revert coordinated application changes.
 
 ## Risks, Decisions, And Open Questions
 
@@ -225,14 +225,15 @@ Because this is a retrospective migration of work that already exists in source,
 |---|---|---|---|---|
 | `TD-BZS-001` | risk | Existing commits show implementation, but no fresh build, integration, E2E, or ownership/data-scope evidence is attached. | BZS engineering maintainers | Open |
 | `TD-BZS-002` | decision | Angular 22.1.x / `PROFILE-ANGULAR-22` is the current adopted frontend posture, but conformance evidence is incomplete; .NET 8 remains migration posture with .NET 10 as the backend target. | BZS engineering maintainers | Review by 2026-10-30 |
-| `TD-BZS-003` | decision | Implementation repositories retain inherited tenant, organization, and membership assumptions that conflict with the selected single-tenant user-ownership MVP. | BZS engineering maintainers | Later migration Technical Spec required; no change in this workspace update |
-| `TD-BZS-004` | decision | MVP data boundary is the authenticated user; global catalogs remain shared; organizations, memberships, and user collaboration are out of scope. | BZS product and engineering maintainers | Decided 2026-09-09; implementation migration deferred |
+| `TD-BZS-003` | superseded decision | Implementation repositories retain inherited tenant, organization, and membership assumptions that conflict with the selected single-tenant user-ownership MVP. | BZS engineering maintainers | Superseded by `TD-BZS-005` |
+| `TD-BZS-004` | decision | MVP data boundary is the authenticated user; global catalogs remain shared; organizations, memberships, and user collaboration are out of scope. | BZS product and engineering maintainers | Decided 2026-09-09; clean implementation reset pending |
+| `TD-BZS-005` | decision | No production or retained shared database exists. The next persistence redesign starts clean; inherited schema/code and local test data require no compatibility, backfill, or incremental migration path. | BZS product and engineering maintainers | Decided 2026-09-10; implementation Technical Spec pending |
 
 ## Completion Evidence
 
 | Claim/TAC | Source state | Environment | Method | Result | Artifact/limitations |
 |---|---|---|---|---|---|
-| `TAC-001..005` | `bc0c285`, `e9b26c4`, `c4907d3` | Local source | Static inspection | Partial/E1 | Implementation paths observed; execution and ownership/data-scope evidence not run; inherited multitenant debt remains |
+| `TAC-001..005` | `bc0c285`, `e9b26c4`, `c4907d3` | Local source | Static inspection | Partial/E1 | Implementation paths observed; execution and ownership/data-scope evidence not run; inherited structures remain until the clean redesign |
 
 ## Archive Record
 

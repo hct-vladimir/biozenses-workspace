@@ -11,6 +11,6 @@ profiles:
   - id: PROFILE-DOTNET-8
     version: 0.1.1
   - id: STD-POSTGRESQL
-    version: 0.1.1
+    version: 0.1.2
   - id: PROFILE-IMMERSIVE-WELLNESS
     version: 0.1.0

@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: 2026-09-09
+last_updated: 2026-09-10
 
 product:
   id: biozenses
@@ -32,10 +32,12 @@ stack_posture:
     frontend: Angular 22.1.x (PROFILE-ANGULAR-22 adopted; conformance not claimed)
     backend: .NET 8 (temporary legacy posture, PROFILE-DOTNET-8)
     database: PostgreSQL
+    database_delivery: disposable local prototype; no production or retained shared database
     data_scope: single-tenant, multi-user; private data owned by the authenticated user; global catalogs
   target:
     backend: PROFILE-DOTNET-10
     database: STD-POSTGRESQL
+    database_delivery: preproduction clean reset followed by a first retained baseline
     data_scope: single-tenant, multi-user; private data owned by the authenticated user; global catalogs
     experience: PROFILE-IMMERSIVE-WELLNESS
   conformance: not_claimed

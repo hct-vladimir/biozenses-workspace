@@ -2,14 +2,14 @@
 id: PE-BZS-001
 type: product-epic
 product_id: PE-BZS-001
-version: 0.2.0
+version: 0.3.0
 status: Draft
 owner: BZS product maintainers
 stakeholders:
   - BZS engineering maintainers
 target_horizon: local validation
 created: 2026-09-02
-last_reviewed: 2026-09-09
+last_reviewed: 2026-09-10
 ---
 
 # PE-BZS-001: Conflict Resolution Meditation Experience
@@ -133,7 +133,7 @@ Then the API returns five Spanish phrases, generating once and reusing the cache
 | `R-002` | Provider | LLM availability, malformed output, and cost can affect the Premium journey | BZS product/engineering maintainers | Validate output, cache valid results, define retry/cost limits by 2026-10-30 |
 | `R-003` | Accessibility | Continuous motion, audio, and focus suppression can exclude users | BZS web maintainers | Keyboard, visible-focus, audio-control, and reduced-motion acceptance evidence |
 | `R-004` | Platform | Angular 22.1.x / `PROFILE-ANGULAR-22` is the current adopted frontend posture, but conformance is not evidenced; .NET 8 remains temporary legacy posture | BZS engineering maintainers | Preserve Angular evidence and migrate the backend to .NET 10; review by 2026-10-30 |
-| `R-005` | Architecture debt | The implementation repositories retain inherited multitenant concepts, organizations, or membership assumptions that do not match the MVP decision | BZS engineering maintainers | Define retirement and migration in a later Technical Spec; do not change schema, API, or frontend in this workspace update |
+| `R-005` | Architecture reset | The implementation still contains inherited multitenant concepts that do not match the MVP decision | BZS engineering maintainers | Replace them through a clean-schema Technical Spec; no compatibility, backfill, or preservation of disposable local data is required |
 
 ## Rollout
 

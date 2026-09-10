@@ -2,11 +2,11 @@
 id: BZS-PRODUCT-GUIDE-001
 type: product-guide
 document_id: BZS-PRODUCT-GUIDE-001
-version: 0.1.0
+version: 0.1.1
 status: Draft
 owner: BZS product maintainers
 created: 2026-09-02
-last_reviewed: 2026-09-02
+last_reviewed: 2026-09-10
 ---
 
 # Biozenses Product
@@ -19,9 +19,11 @@ This directory is the single system of record for Biozenses product intent.
 
 Product artifacts use stable `PE-BZS-NNN` identifiers. Implementation details belong under [`engineering`](../engineering/README.md). Follow [`AGENTS.md`](../AGENTS.md) and the standards resolved through [`.saas/framework`](../.saas/framework/README.md).
 
-## Current pre-spec product decision
+## Current Product Decisions
 
-The MVP is B2C, single-tenant, and multi-user. Private data is owned by the authenticated user, while catalogs are global. Organizations, memberships, tenant switching, and collaboration between users are out of scope. The implementation repositories retain inherited multitenant concepts as migration debt; a later Technical Spec must define their retirement. This decision does not authorize schema, API, or frontend changes.
+The MVP is B2C, single-tenant, and multi-user. Private data is owned by the authenticated user, while catalogs are global. Organizations, memberships, tenant switching, and collaboration between users are out of scope.
+
+No production or retained shared database exists. The persistence redesign starts from a clean schema, and inherited company/tenant structures plus local test data have no compatibility guarantee. No incremental migration or backfill is required before the first retained database baseline. Implementation of the reset and generated API model still requires an approved cross-repository Technical Spec.
 
 Implementation repositories:
 

@@ -16,7 +16,7 @@ The workspace currently selects `PROFILE-ANGULAR-22`, `PROFILE-DOTNET-8`, `STD-P
 
 ## Current product decision
 
-For the MVP, Biozenses is a B2C, single-tenant, multi-user product. Private data is owned by the authenticated user; catalogs are global. The product has no organizations, memberships, tenant switching, or collaboration between users. The implementation repositories still contain inherited multitenant concepts and related debt; retiring them requires a later Technical Spec and migration. This workspace-only decision does not change the database schema, API, or frontend yet.
+For the MVP, Biozenses is a B2C, single-tenant, multi-user product. Private data is owned by the authenticated user; catalogs are global. The product has no organizations, memberships, tenant switching, or collaboration between users. No production or retained shared database exists, so the persistence redesign will start from a clean schema: inherited multitenant structures and disposable local test data require no compatibility, backfill, or migration path. Schema/API implementation still requires an approved cross-repository Technical Spec.
 
 Resolve the framework through the ignored `.saas/framework` alias. Local setup and alias verification follow the [framework adoption guide](.saas/framework/docs/FRAMEWORK_ADOPTION_GUIDE.md). Once the workspace dependencies are available, run:
 
