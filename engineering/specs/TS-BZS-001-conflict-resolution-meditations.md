@@ -2,7 +2,7 @@
 id: TS-BZS-001
 type: technical-specification
 spec_id: TS-BZS-001
-version: 0.3.0
+version: 0.4.0
 status: In Delivery
 change_type: feature
 owners:
@@ -23,14 +23,14 @@ implementation_refs:
   - biozenses-api@e9b26c4c04092b2cc5af7f541c6cf38fe7bf4d34
   - biozenses-db@c4907d383f0c44e581a27b2f4e27a3867c868d72
 created: 2026-09-02
-last_reviewed: 2026-09-02
+last_reviewed: 2026-09-09
 ---
 
 # TS-BZS-001: Conflict Resolution Meditation Experience
 
 ## Summary
 
-Define the cross-repository contract for the `/meditations` experience: freemium somatic breathing and ambient audio, plus a Premium-only personalized resolution script generated from an owned analysis record and cached in PostgreSQL. The original frontend-local spec has been centralized here; existing commits provide static implementation evidence only.
+Define the cross-repository contract for the `/meditations` experience: freemium somatic breathing and ambient audio, plus a Premium-only personalized resolution script generated from an analysis record owned by the authenticated user and cached in PostgreSQL. The original frontend-local spec has been centralized here; existing commits provide static implementation evidence only. The workspace pre-spec decision is single-tenant, multi-user; this documentation update does not make the existing repositories conform to it.
 
 ## Source Product Requirements
 
@@ -44,7 +44,7 @@ Define the cross-repository contract for the `/meditations` experience: freemium
 | Boundary | Observed evidence | Confidence |
 |---|---|---|
 | Database | `biozenses-db@c4907d3`; modular table, consolidated script, and migration mention `resolution_script`. | Observed by static inspection; database execution not run |
-| API | `biozenses-api@e9b26c4`; meditation command/handler and controller exist. | Observed by static inspection; authorization/tenant integration not executed |
+| API | `biozenses-api@e9b26c4`; meditation command/handler and controller exist. | Observed by static inspection; authorization/ownership integration not executed; inherited tenant assumptions remain unreviewed |
 | Frontend | `biozenses-web@bc0c285`; routed meditation feature and typed service calls exist. | Observed by static inspection; build/E2E not run |
 
 ## Target Behavior
@@ -60,7 +60,7 @@ Authenticated users may start breathing and control ambient audio. A user with t
 - Six-second phrase cadence with fade-in, read, and fade-out phases.
 - Premium soft-paywall presentation and API authorization.
 - Nullable `public.analysis_records.resolution_script` text cache.
-- Cross-repository verification of authorization, ownership, tenant scope, and cache behavior.
+- Cross-repository verification of authorization, user ownership, data scope, and cache behavior.
 
 ### Out Of Scope
 
@@ -76,7 +76,7 @@ flowchart LR
     A --> L["LLM provider when cache is empty"]
 ```
 
-The database repository is authoritative for schema. The API owns authorization and tenant/ownership checks. The frontend owns presentation and calls typed services. Product and technical intent remain in the parent workspace.
+The database repository is authoritative for schema. The API owns authorization and user-ownership/data-scope checks. The frontend owns presentation and calls typed services. The MVP has no organization, membership, tenant-switching, or cross-user collaboration contract. The implementation repositories retain inherited multitenant concepts as debt for a later migration. Product and technical intent remain in the parent workspace.
 
 ## Contract Changes
 
@@ -114,7 +114,7 @@ Response:
 interface GenerateResolutionScriptResponse { phrases: string[]; }
 ```
 
-Errors: `401` unauthenticated, `403` non-Premium, and `404` when the analysis record is missing, belongs to another user, or belongs to another tenant. The `404` behavior prevents disclosure of protected record existence.
+Errors: `401` unauthenticated, `403` non-Premium, and `404` when the analysis record is missing or is outside the authenticated user's ownership scope. The `404` behavior prevents disclosure of protected record existence.
 
 ### Frontend
 
@@ -129,16 +129,17 @@ OpenAI/provider configuration remains environment-specific and is not changed by
 - Authentication: JWT is required for protected meditation API calls.
 - Authorization: only Premium users may generate personalized scripts.
 - Ownership: the requested analysis record must belong to the authenticated user's profile.
-- Tenant isolation: tenant context is trusted from authenticated context, never from the request body; same-tenant and cross-tenant denial must be tested.
+- Data scope: authenticated-user ownership is enforced server-side; owner identifiers from the request body are never authoritative, and out-of-scope denial must be tested.
+- Optional multitenancy: `STD-MULTITENANCY` is not adopted for this MVP. Existing tenant/organization/membership concepts in implementation repositories are inherited debt and require a later migration Technical Spec.
 - Sensitive data: symptoms and generated text are sensitive wellness data; do not place payloads or secrets in logs or evidence.
 
 ## Failure And Recovery
 
 | Failure | User/system behavior | Retry/idempotency | Evidence |
 |---|---|---|---|
-| Missing/invalid auth | Return `401`; do not query tenant data. | No retry | API boundary test |
+| Missing/invalid auth | Return `401`; do not query protected user data. | No retry | API boundary test |
 | Non-Premium user | Return `403`; retain breathing access and show paywall. | No retry | Authorization test |
-| Missing, cross-owner, or cross-tenant record | Return `404`; do not disclose protected record existence. | No retry | Ownership/tenant test |
+| Missing or cross-owner record | Return `404`; do not disclose protected record existence. | No retry | Ownership/data-scope test |
 | Empty or invalid provider response | Return sanitized failure; do not persist malformed cache. | Retry only if provider policy allows | Handler/provider test |
 | Existing valid cache | Return cache without provider call. | Idempotent read | Cache integration test |
 
@@ -166,9 +167,9 @@ Evidence: focused frontend test.
 
 ```text
 Given an authenticated user
-When a non-Premium user or a user requesting another user's/tenant's record calls the endpoint
+When a non-Premium user or a user requesting another user's record calls the endpoint
 Then the API denies the request without exposing the script.
-Evidence: API integration/authorization and tenant-isolation tests.
+Evidence: API integration, authorization, and ownership/data-scope tests.
 ```
 
 ### TAC-004: Cache contract
@@ -193,8 +194,8 @@ Evidence: provider spy plus database integration test.
 
 | Task | Repository/path | Goal and deliverables | Contract/rules | Depends on | Satisfies | Verification |
 |---|---|---|---|---|---|---|
-| `TASK-001` | `biozenses-db` | Keep modular DDL, consolidated schema, and migration aligned for `resolution_script`. | Database contract; tenant integrity | None | `TAC-004, TAC-005` | Fresh schema, migration, drift, constraints |
-| `TASK-002` | `biozenses-api` | Map the column, expose tier, enforce Premium/ownership/tenant rules, and return stable errors. | API contract; `404` disclosure rule | `TASK-001` | `TAC-003, TAC-004, TAC-005` | Build, unit, API integration, tenant tests |
+| `TASK-001` | `biozenses-db` | Keep modular DDL, consolidated schema, and migration aligned for `resolution_script`. | Database contract; ownership/data-scope integrity | None | `TAC-004, TAC-005` | Fresh schema, migration, drift, constraints |
+| `TASK-002` | `biozenses-api` | Map the column, expose tier, enforce Premium/user-ownership rules, and return stable errors. | API contract; `404` disclosure rule | `TASK-001` | `TAC-003, TAC-004, TAC-005` | Build, unit, API integration, ownership tests |
 | `TASK-003` | `biozenses-web` | Consume contracts and provide breathing, audio, teleprompter, paywall, focus, reduced-motion, loading, and error states. | Frontend contract; accessibility | `TASK-002` | `TAC-001, TAC-002` | Build, component/accessibility, critical journey |
 | `TASK-004` | all repositories | Run cross-repository contract and end-to-end verification; record evidence before closure. | All contracts and product acceptance | `TASK-001, TASK-002, TASK-003` | `PAC-001, PAC-002` | E2E/manual local journey and evidence record |
 
@@ -203,7 +204,7 @@ Evidence: provider spy plus database integration test.
 ```text
 Targeted: repository-native build and focused tests where dependencies are available.
 Regression: web build/tests; API build/tests; database fresh-schema and migration checks.
-Contract/schema: compare API mapping and database DDL; exercise tenant/authorization boundaries.
+Contract/schema: compare API mapping and database DDL; exercise ownership/authorization boundaries. No tenant-isolation evidence is claimed.
 Manual journey: local user breathing, non-Premium paywall, Premium generation, cache reuse, keyboard focus, and reduced motion.
 ```
 
@@ -222,15 +223,16 @@ Because this is a retrospective migration of work that already exists in source,
 
 | ID | Type | Description | Owner | Due/status |
 |---|---|---|---|---|
-| `TD-BZS-001` | risk | Existing commits show implementation, but no fresh build, integration, E2E, or tenant-isolation evidence is attached. | BZS engineering maintainers | Open |
-| `TD-BZS-002` | decision | Current Angular 19 and .NET 8 are retained only as migration posture; target is Angular 22/.NET 10. Angular upgrades proceed one major at a time. | BZS engineering maintainers | Review by 2026-10-30 |
-| `TD-BZS-003` | decision | Local standards conflict with central guidance on RxJS `EMPTY`, focus outlines, tenant cascade deletion, and CORS/tenant enforcement. | BZS engineering maintainers | ADR/spec update required |
+| `TD-BZS-001` | risk | Existing commits show implementation, but no fresh build, integration, E2E, or ownership/data-scope evidence is attached. | BZS engineering maintainers | Open |
+| `TD-BZS-002` | decision | Angular 22.1.x / `PROFILE-ANGULAR-22` is the current adopted frontend posture, but conformance evidence is incomplete; .NET 8 remains migration posture with .NET 10 as the backend target. | BZS engineering maintainers | Review by 2026-10-30 |
+| `TD-BZS-003` | decision | Implementation repositories retain inherited tenant, organization, and membership assumptions that conflict with the selected single-tenant user-ownership MVP. | BZS engineering maintainers | Later migration Technical Spec required; no change in this workspace update |
+| `TD-BZS-004` | decision | MVP data boundary is the authenticated user; global catalogs remain shared; organizations, memberships, and user collaboration are out of scope. | BZS product and engineering maintainers | Decided 2026-09-09; implementation migration deferred |
 
 ## Completion Evidence
 
 | Claim/TAC | Source state | Environment | Method | Result | Artifact/limitations |
 |---|---|---|---|---|---|
-| `TAC-001..005` | `bc0c285`, `e9b26c4`, `c4907d3` | Local source | Static inspection | Partial/E1 | Implementation paths observed; execution and tenant evidence not run |
+| `TAC-001..005` | `bc0c285`, `e9b26c4`, `c4907d3` | Local source | Static inspection | Partial/E1 | Implementation paths observed; execution and ownership/data-scope evidence not run; inherited multitenant debt remains |
 
 ## Archive Record
 

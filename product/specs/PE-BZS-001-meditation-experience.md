@@ -2,14 +2,14 @@
 id: PE-BZS-001
 type: product-epic
 product_id: PE-BZS-001
-version: 0.1.0
+version: 0.2.0
 status: Draft
 owner: BZS product maintainers
 stakeholders:
   - BZS engineering maintainers
 target_horizon: local validation
 created: 2026-09-02
-last_reviewed: 2026-09-02
+last_reviewed: 2026-09-09
 ---
 
 # PE-BZS-001: Conflict Resolution Meditation Experience
@@ -22,14 +22,14 @@ Provide a local-test meditation experience that combines guided breathing for al
 
 ### Current Behavior
 
-The current implementation spans web, API, and database repositories, but its product intent was recorded only in the frontend repository. Static inspection shows breathing, meditation, API, and cache artifacts; authorization, tenant isolation, accessibility, and integrated behavior have not been demonstrated with fresh execution evidence.
+The current implementation spans web, API, and database repositories, but its product intent was recorded only in the frontend repository. Static inspection shows breathing, meditation, API, and cache artifacts; authorization, user ownership, data-scope enforcement, accessibility, and integrated behavior have not been demonstrated with fresh execution evidence.
 
 ### Affected Actors
 
 | Actor | Need | Current consequence |
 |---|---|---|
 | Authenticated Biozenses user | A calm breathing experience that does not require Premium | Implementation exists, but the complete keyboard, motion, and recovery journey is not evidenced |
-| Premium Biozenses user | A personalized script derived only from an owned analysis record | The entitlement and tenant boundary are specified but not yet proven at the API boundary |
+| Premium Biozenses user | A personalized script derived only from an owned analysis record | The entitlement and user-ownership boundary are specified but not yet proven at the API boundary |
 | BZS product/engineering maintainer | One authoritative product contract across web, API, and database | Intent was split between frontend documentation and implementation history |
 
 ## Desired Outcome
@@ -41,7 +41,7 @@ An authenticated user can use the breathing experience, while the Premium path c
 | Signal | Baseline | Target | Measurement window |
 |---|---:|---:|---|
 | Product acceptance journeys with recorded evidence | Not recorded | `PAC-001` and `PAC-002` pass | Before this epic leaves `In Delivery` |
-| Unauthorized or cross-tenant script disclosures in boundary tests | Not tested | 0 | Every relevant API verification run |
+| Unauthorized or out-of-scope script disclosures in boundary tests | Not tested | 0 | Every relevant API verification run |
 | Repeated provider calls when a valid cache exists | Not tested | 0 | Cache-reuse integration test |
 
 ## Journeys
@@ -62,18 +62,18 @@ An authenticated user can use the breathing experience, while the Premium path c
 
 ## Roles And Permissions
 
-| Capability | Actor/role | Tenant scope | Notes |
+| Capability | Actor/role | Data scope | Notes |
 |---|---|---|---|
 | Use breathing and ambient audio | Authenticated `User` or `Premium` | Current user session | Does not require Premium |
-| Generate or read a personalized resolution script | `Premium` | Owned analysis record in current tenant | Server enforcement is mandatory |
-| Read another user's or tenant's script | Any normal user | None | Must fail without disclosing record existence |
+| Generate or read a personalized resolution script | `Premium` | Owned analysis record of the authenticated user | Server enforcement is mandatory |
+| Read another user's script | Any normal user | None | Must fail without disclosing record existence |
 
 ## Scope
 
 ### In Scope
 
 - Breathing, ambient audio, history selection, and Premium resolution-script experience described by [`TS-BZS-001`](../../engineering/specs/TS-BZS-001-conflict-resolution-meditations.md).
-- Cross-repository contract and tenant/authorization review.
+- Cross-repository contract, authorization, ownership, and data-scope review.
 
 ### Out Of Scope
 
@@ -83,19 +83,20 @@ An authenticated user can use the breathing experience, while the Premium path c
 
 - `BR-001`: One breathing cycle consists of four seconds inhale, four seconds hold, and four seconds exhale.
 - `BR-002`: Breathing and ambient audio remain available to authenticated non-Premium users.
-- `BR-003`: Personalized scripts require Premium entitlement and an analysis record owned by the current user in the current tenant.
+- `BR-003`: Personalized scripts require Premium entitlement and an analysis record owned by the authenticated user.
 - `BR-004`: A generated script contains five Spanish phrases and is cached after successful validation.
 - `BR-005`: A valid cached script is reused instead of invoking the provider again.
 
-## SaaS And Tenant Model
+## SaaS Scope, Ownership, And Tenant Model
 
-- Capability scope: user within a tenant.
-- Eligible tenant types: local-test tenants with the meditation capability enabled; production eligibility is not yet defined.
-- Configuration inheritance: fixed product behavior for the local-test phase; tenant overrides are not defined.
-- Cross-tenant behavior: none; a user may access only analysis records belonging to that user's profile and tenant.
-- Data ownership and lifecycle: the user/tenant owns analysis and generated-script data; retention, export, and deletion policy remains an open product decision.
+- Capability scope: authenticated user.
+- Tenant model: single tenant, multi-user; `STD-MULTITENANCY` is not adopted for the MVP.
+- Eligible users: local-test authenticated users with the meditation capability; production eligibility is not yet defined.
+- Configuration inheritance: fixed global product behavior for the local-test phase; organization or tenant overrides are not defined.
+- Cross-user behavior: none; a user may access only analysis records owned by that user's profile.
+- Data ownership and lifecycle: the authenticated user owns analysis and generated-script data; retention, export, and deletion policy remains an open product decision.
 - Entitlement or billing effect: Premium entitlement gates personalized script generation; payment implementation is out of scope.
-- Newly provisioned tenant: users without analysis history receive the empty-history journey and cannot request a script.
+- Newly registered user: users without analysis history receive the empty-history journey and cannot request a script.
 
 ## Product Acceptance Criteria
 
@@ -117,7 +118,7 @@ Then the API returns five Spanish phrases, generating once and reusing the cache
 
 ## Non-Functional Expectations
 
-- Security/privacy: authentication, Premium authorization, and tenant isolation are explicit and tested before release.
+- Security/privacy: authentication, Premium authorization, and user ownership/data-scope enforcement are explicit and tested before release; tenant isolation is not a selected MVP capability.
 - Accessibility: visible keyboard focus and reduced-motion behavior remain required.
 - Reliability/recovery: provider failure must not corrupt the cache or remove access to the breathing experience.
 - Performance/scale: reuse a valid cache and avoid unnecessary provider calls; exact latency targets remain a pre-release decision.
@@ -128,14 +129,15 @@ Then the API returns five Spanish phrases, generating once and reusing the cache
 
 | ID | Type | Description | Owner | Mitigation/decision date |
 |---|---|---|---|---|
-| `R-001` | Security | Premium and tenant enforcement are not yet covered by fresh integration evidence | BZS engineering maintainers | Corrective implementation and tests before acceptance |
+| `R-001` | Security | Premium and user-ownership enforcement are not yet covered by fresh integration evidence | BZS engineering maintainers | Corrective implementation and tests before acceptance |
 | `R-002` | Provider | LLM availability, malformed output, and cost can affect the Premium journey | BZS product/engineering maintainers | Validate output, cache valid results, define retry/cost limits by 2026-10-30 |
 | `R-003` | Accessibility | Continuous motion, audio, and focus suppression can exclude users | BZS web maintainers | Keyboard, visible-focus, audio-control, and reduced-motion acceptance evidence |
-| `R-004` | Platform | Angular 19 and .NET 8 are migration posture, not the selected supported end state | BZS engineering maintainers | Migrate sequentially toward Angular 22 and migrate to .NET 10; review by 2026-10-30 |
+| `R-004` | Platform | Angular 22.1.x / `PROFILE-ANGULAR-22` is the current adopted frontend posture, but conformance is not evidenced; .NET 8 remains temporary legacy posture | BZS engineering maintainers | Preserve Angular evidence and migrate the backend to .NET 10; review by 2026-10-30 |
+| `R-005` | Architecture debt | The implementation repositories retain inherited multitenant concepts, organizations, or membership assumptions that do not match the MVP decision | BZS engineering maintainers | Define retirement and migration in a later Technical Spec; do not change schema, API, or frontend in this workspace update |
 
 ## Rollout
 
-- Cohort/tenant: local test users only.
+- Cohort: local test users only.
 - Feature exposure: existing local route and entitlement behavior; no production exposure is authorized.
 - Support: BZS maintainers review local failures without recording sensitive symptom or generated-text payloads.
 - Product acceptance: BZS product maintainer after `PAC-001` and `PAC-002` have fresh evidence.

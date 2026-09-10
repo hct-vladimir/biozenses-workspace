@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: 2026-09-02
+last_updated: 2026-09-09
 
 product:
   id: biozenses
@@ -20,24 +20,23 @@ framework:
   remote: https://github.com/hct-vladimir/saas-engineering-framework.git
   lock: framework-lock.yaml
   adopted_profiles:
+    - PROFILE-ANGULAR-22
     - PROFILE-DOTNET-8
     - STD-POSTGRESQL
-    - STD-MULTITENANCY
     - PROFILE-IMMERSIVE-WELLNESS
   target_profiles:
-    - PROFILE-ANGULAR-22
     - PROFILE-DOTNET-10
 
 stack_posture:
   current:
-    frontend: Angular 19.2 (PROFILE-ANGULAR-19 is deprecated; migration guidance only)
+    frontend: Angular 22.1.x (PROFILE-ANGULAR-22 adopted; conformance not claimed)
     backend: .NET 8 (temporary legacy posture, PROFILE-DOTNET-8)
     database: PostgreSQL
+    data_scope: single-tenant, multi-user; private data owned by the authenticated user; global catalogs
   target:
-    frontend: PROFILE-ANGULAR-22
     backend: PROFILE-DOTNET-10
     database: STD-POSTGRESQL
-    tenancy: STD-MULTITENANCY
+    data_scope: single-tenant, multi-user; private data owned by the authenticated user; global catalogs
     experience: PROFILE-IMMERSIVE-WELLNESS
   conformance: not_claimed
   migration_owner: BZS engineering maintainers

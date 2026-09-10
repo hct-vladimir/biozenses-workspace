@@ -6,11 +6,11 @@ framework:
   ref: unreleased
   commit: unreleased
 profiles:
+  - id: PROFILE-ANGULAR-22
+    version: 0.1.0
   - id: PROFILE-DOTNET-8
-    version: 0.1.0
+    version: 0.1.1
   - id: STD-POSTGRESQL
-    version: 0.1.0
-  - id: STD-MULTITENANCY
-    version: 0.1.0
+    version: 0.1.1
   - id: PROFILE-IMMERSIVE-WELLNESS
     version: 0.1.0

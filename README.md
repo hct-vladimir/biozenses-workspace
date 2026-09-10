@@ -12,7 +12,11 @@ This private workspace is the product and cross-repository engineering system of
 
 ## Framework posture
 
-The workspace currently selects `PROFILE-DOTNET-8`, `STD-POSTGRESQL`, `STD-MULTITENANCY`, and `PROFILE-IMMERSIVE-WELLNESS` against framework version `0.5.0`. `PROFILE-DOTNET-8` is temporary legacy posture. The frontend remains on unsupported Angular 19 and therefore has no adopted frontend profile; its selected migration target is `PROFILE-ANGULAR-22`, reached through sequential major-version migrations. The backend target is `PROFILE-DOTNET-10`. No present conformance is claimed until the required migrations and evidence pass.
+The workspace currently selects `PROFILE-ANGULAR-22`, `PROFILE-DOTNET-8`, `STD-POSTGRESQL`, and `PROFILE-IMMERSIVE-WELLNESS` against framework version `0.5.0`. The frontend evidence is Angular 22.1.x and `PROFILE-ANGULAR-22` is adopted; conformance is not claimed until the required build, accessibility, and integration evidence passes. `PROFILE-DOTNET-8` remains temporary legacy posture and the backend target is `PROFILE-DOTNET-10`.
+
+## Current product decision
+
+For the MVP, Biozenses is a B2C, single-tenant, multi-user product. Private data is owned by the authenticated user; catalogs are global. The product has no organizations, memberships, tenant switching, or collaboration between users. The implementation repositories still contain inherited multitenant concepts and related debt; retiring them requires a later Technical Spec and migration. This workspace-only decision does not change the database schema, API, or frontend yet.
 
 Resolve the framework through the ignored `.saas/framework` alias. Local setup and alias verification follow the [framework adoption guide](.saas/framework/docs/FRAMEWORK_ADOPTION_GUIDE.md). Once the workspace dependencies are available, run:
 
