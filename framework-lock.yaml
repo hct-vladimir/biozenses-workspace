@@ -2,9 +2,9 @@ schema_version: 1
 framework:
   id: saas-engineering-framework
   remote: https://github.com/hct-vladimir/saas-engineering-framework.git
-  version: 0.5.0
-  ref: unreleased
-  commit: unreleased
+  version: 0.6.0
+  ref: v0.6.0
+  commit: 4d72269f0edebad501f991b87a19adf041547cd2
 profiles:
   - id: PROFILE-ANGULAR-22
     version: 0.1.0
@@ -12,5 +12,7 @@ profiles:
     version: 0.1.1
   - id: STD-POSTGRESQL
     version: 0.1.2
-  - id: PROFILE-IMMERSIVE-WELLNESS
+  - id: STD-VISUAL-DESIGN
     version: 0.1.0
+  - id: PROFILE-IMMERSIVE-WELLNESS
+    version: 0.2.0
