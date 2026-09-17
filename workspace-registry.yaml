@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: 2026-09-12
+last_updated: 2026-09-13
 
 product:
   id: biozenses
@@ -33,7 +33,7 @@ stack_posture:
     frontend: Angular 22.1.x (PROFILE-ANGULAR-22 adopted; conformance not claimed)
     backend: .NET 8 (temporary legacy posture, PROFILE-DOTNET-8)
     database: PostgreSQL
-    database_delivery: disposable local prototype; no production or retained shared database
+    database_delivery: legacy application data disposable by founder decision; V2 starts clean before its first retained pilot baseline
     data_scope: single-tenant, multi-user; private data owned by the authenticated user; global catalogs
   target:
     backend: PROFILE-DOTNET-10
@@ -44,6 +44,9 @@ stack_posture:
   conformance: not_claimed
   migration_owner: BZS engineering maintainers
   migration_review_date: 2026-10-30
+  backend_migration_timing: after the controlled pilot; .NET 8 retained by founder decision on 2026-09-13
+  backend_support_end: 2026-11-10
+  backend_migration_decision: engineering/specs/TS-BZS-002-b2c-foundation-clean-database-bilingual-catalog.md
 
 repositories:
   web:

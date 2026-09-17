@@ -2,8 +2,8 @@
 id: TS-BZS-001
 type: technical-specification
 spec_id: TS-BZS-001
-version: 0.5.0
-status: In Delivery
+version: 0.6.0
+status: Superseded
 change_type: feature
 owners:
   - BZS engineering maintainers
@@ -31,6 +31,10 @@ last_reviewed: 2026-09-10
 ## Summary
 
 Define the cross-repository contract for the `/meditations` experience: freemium somatic breathing and ambient audio, plus a Premium-only personalized resolution script generated from an analysis record owned by the authenticated user and cached in PostgreSQL. The original frontend-local spec has been centralized here; existing commits provide static implementation evidence only. The workspace product decision is single-tenant and multi-user. The next persistence redesign uses a clean schema because no production or retained shared data exists; this specification does not itself implement that reset.
+
+## Disposition
+
+Superseded on 2026-09-10 after its source epic was replaced by [`PE-BZS-002`](../../product/specs/PE-BZS-002-mobile-first-mindfulness-mvp.md). Delivery under this specification is closed without claiming that its technical acceptance criteria were implemented or verified. Historical implementation references remain only as evidence that may inform a future Technical Spec derived from the new product direction.
 
 ## Source Product Requirements
 
@@ -210,7 +214,7 @@ Manual journey: local user breathing, non-Premium paywall, Premium generation, c
 
 No database commands were run for this retrospective documentation work beyond static inspection and workspace metadata validation; evidence remains E1.
 
-Because this is retrospective centralization of work that already exists in source, `In Delivery` records incomplete verification rather than fresh authorization to continue feature implementation. New behavior changes wait for `PE-BZS-001` refinement and resolution of its blocking product decisions.
+Because this is retrospective centralization of work that already exists in source, the recorded evidence remains incomplete and does not authorize continued feature implementation. Any reused behavior must be selected and specified from `PE-BZS-002`.
 
 ## Rollout And Rollback
 
@@ -223,8 +227,8 @@ Because this is retrospective centralization of work that already exists in sour
 
 | ID | Type | Description | Owner | Due/status |
 |---|---|---|---|---|
-| `TD-BZS-001` | risk | Existing commits show implementation, but no fresh build, integration, E2E, or ownership/data-scope evidence is attached. | BZS engineering maintainers | Open |
-| `TD-BZS-002` | decision | Angular 22.1.x / `PROFILE-ANGULAR-22` is the current adopted frontend posture, but conformance evidence is incomplete; .NET 8 remains migration posture with .NET 10 as the backend target. | BZS engineering maintainers | Review by 2026-10-30 |
+| `TD-BZS-001` | risk | Existing commits show implementation, but no fresh build, integration, E2E, or ownership/data-scope evidence is attached. | BZS engineering maintainers | Closed by supersession; no completion claim |
+| `TD-BZS-002` | decision | Angular 22.1.x / `PROFILE-ANGULAR-22` is the current adopted frontend posture, but conformance evidence is incomplete; .NET 8 remains migration posture with .NET 10 as the backend target. | BZS engineering maintainers | Removed from this spec; workspace posture remains authoritative |
 | `TD-BZS-003` | superseded decision | Implementation repositories retain inherited tenant, organization, and membership assumptions that conflict with the selected single-tenant user-ownership MVP. | BZS engineering maintainers | Superseded by `TD-BZS-005` |
 | `TD-BZS-004` | decision | MVP data boundary is the authenticated user; global catalogs remain shared; organizations, memberships, and user collaboration are out of scope. | BZS product and engineering maintainers | Decided 2026-09-09; clean implementation reset pending |
 | `TD-BZS-005` | decision | No production or retained shared database exists. The next persistence redesign starts clean; inherited schema/code and local test data require no compatibility, backfill, or incremental migration path. | BZS product and engineering maintainers | Decided 2026-09-10; implementation Technical Spec pending |
@@ -237,7 +241,7 @@ Because this is retrospective centralization of work that already exists in sour
 
 ## Archive Record
 
-- Completion date: pending
-- Confirmation basis: no fresh integrated evidence yet
+- Completion date: not applicable; superseded 2026-09-10
+- Confirmation basis: explicit product-direction replacement by `PE-BZS-002`; no fresh integrated evidence
 - Original source path: `biozenses-web/docs/specs/CONFLICT_RESOLUTION_MEDITATIONS_SPEC.md`
-- Evidence limitations: original absolute links and missing front matter were corrected during migration; behavior remains In Delivery.
+- Evidence limitations: original absolute links and missing front matter were corrected during migration; behavior was not verified before supersession.

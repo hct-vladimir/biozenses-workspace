@@ -2,8 +2,8 @@
 id: PE-BZS-001
 type: product-epic
 product_id: PE-BZS-001
-version: 0.3.0
-status: Draft
+version: 0.4.0
+status: Superseded
 owner: BZS product maintainers
 stakeholders:
   - BZS engineering maintainers
@@ -17,6 +17,10 @@ last_reviewed: 2026-09-10
 ## Executive Summary
 
 Provide a local-test meditation experience that combines guided breathing for all users with a personalized, cached resolution script for eligible Premium users.
+
+## Disposition
+
+Superseded on 2026-09-10 by [`PE-BZS-002`](../specs/PE-BZS-002-mobile-first-mindfulness-mvp.md). This epic was not product-accepted and no implementation-completion claim is made. Its breathing, audio, and accessibility ideas may be reconsidered only through the Biozenses 2.0 MVP scope.
 
 ## Problem
 
@@ -72,7 +76,7 @@ An authenticated user can use the breathing experience, while the Premium path c
 
 ### In Scope
 
-- Breathing, ambient audio, history selection, and Premium resolution-script experience described by [`TS-BZS-001`](../../engineering/specs/TS-BZS-001-conflict-resolution-meditations.md).
+- Breathing, ambient audio, history selection, and Premium resolution-script experience described by [`TS-BZS-001`](../../engineering/archive/TS-BZS-001-conflict-resolution-meditations.md).
 - Cross-repository contract, authorization, ownership, and data-scope review.
 
 ### Out Of Scope
@@ -146,10 +150,11 @@ Then the API returns five Spanish phrases, generating once and reusing the cache
 
 | ID | Question | Owner | Due date | Status |
 |---|---|---|---|---|
-| `OD-001` | What retention, export, correction, and deletion policy applies to symptoms and generated scripts? | BZS product maintainers | 2026-10-30 | Open |
-| `OD-002` | Is Premium entitlement represented by a role, a tier/capability claim, or another server-side policy? | BZS product and API maintainers | 2026-10-30 | Open; blocks `Ready for Technical Specification` |
-| `OD-003` | What non-diagnostic language and safety limitations must accompany wellness interpretations? | BZS product maintainers | 2026-10-30 | Open |
+| `OD-001` | What retention, export, correction, and deletion policy applies to symptoms and generated scripts? | BZS product maintainers | 2026-09-10 | Closed by supersession |
+| `OD-002` | Is Premium entitlement represented by a role, a tier/capability claim, or another server-side policy? | BZS product and API maintainers | 2026-09-10 | Closed by supersession |
+| `OD-003` | What non-diagnostic language and safety limitations must accompany wellness interpretations? | BZS product maintainers | 2026-09-10 | Closed by supersession |
 
 ## Traceability
 
-- Technical specification: [`TS-BZS-001`](../../engineering/specs/TS-BZS-001-conflict-resolution-meditations.md)
+- Technical specification: [`TS-BZS-001`](../../engineering/archive/TS-BZS-001-conflict-resolution-meditations.md), superseded without a completion claim.
+- Superseded by: [`PE-BZS-002`](../specs/PE-BZS-002-mobile-first-mindfulness-mvp.md).

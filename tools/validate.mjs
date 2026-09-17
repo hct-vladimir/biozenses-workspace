@@ -5,8 +5,9 @@ import YAML from 'yaml';
 const root = path.resolve(import.meta.dirname, '..');
 const required = [
   'README.md', 'AGENTS.md', 'workspace-registry.yaml', 'framework-lock.yaml',
-  'biozenses.code-workspace', 'product/README.md', 'product/specs/PE-BZS-001-meditation-experience.md',
-  'engineering/README.md', 'engineering/specs/TS-BZS-001-conflict-resolution-meditations.md',
+  'biozenses.code-workspace', 'product/README.md', 'product/specs/PE-BZS-002-mobile-first-mindfulness-mvp.md',
+  'product/archive/PE-BZS-001-meditation-experience.md', 'engineering/README.md',
+  'engineering/archive/TS-BZS-001-conflict-resolution-meditations.md',
   '.saas/local.example.json',
 ];
 const fail = (message) => { throw new Error(message); };
