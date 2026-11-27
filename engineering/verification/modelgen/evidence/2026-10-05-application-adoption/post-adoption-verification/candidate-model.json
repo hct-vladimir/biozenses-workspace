@@ -1,0 +1,3004 @@
+{
+  "ModelAnnotations": [
+    {
+      "Name": "BaseTypeDiscoveryConvention:DerivedTypes",
+      "Value": "System.Collections.Generic.Dictionary\u00602[System.Type,System.Collections.Generic.List\u00601[Microsoft.EntityFrameworkCore.Metadata.IConventionEntityType]]"
+    },
+    {
+      "Name": "Npgsql:ValueGenerationStrategy",
+      "Value": "IdentityByDefaultColumn"
+    },
+    {
+      "Name": "ProductVersion",
+      "Value": "8.0.25"
+    },
+    {
+      "Name": "Relational:MaxIdentifierLength",
+      "Value": "63"
+    },
+    {
+      "Name": "RelationshipDiscoveryConvention:InverseNavigationCandidates",
+      "Value": "System.Collections.Generic.Dictionary\u00602[System.Type,System.Collections.Generic.SortedSet\u00601[System.Type]]"
+    }
+  ],
+  "Entities": [
+    {
+      "Name": "Biozenses.Domain.Entities.Practice",
+      "Table": "practices",
+      "Schema": null,
+      "Comment": null,
+      "Filter": "entity =\u003E entity.IsActive",
+      "Annotations": [
+        {
+          "Name": "QueryFilter",
+          "Value": "entity =\u003E entity.IsActive"
+        },
+        {
+          "Name": "Relational:Schema",
+          "Value": null
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "practices"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "AccessLevel",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "access_level",
+          "StoreType": "character varying(7)",
+          "Length": 7,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "7"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "access_level"
+            }
+          ]
+        },
+        {
+          "Name": "CatalogKey",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "catalog_key",
+          "StoreType": "character varying(64)",
+          "Length": 64,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "64"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "catalog_key"
+            }
+          ]
+        },
+        {
+          "Name": "CreatedAt",
+          "Type": "System.DateTime",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "created_at",
+          "StoreType": "timestamp with time zone",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "1/1/0001 00:00:00",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "created_at"
+            }
+          ]
+        },
+        {
+          "Name": "CreatedBy",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "created_by",
+          "StoreType": "character varying(450)",
+          "Length": 450,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "450"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "created_by"
+            }
+          ]
+        },
+        {
+          "Name": "DurationSeconds",
+          "Type": "System.Int32",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "duration_seconds",
+          "StoreType": "integer",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "duration_seconds"
+            }
+          ]
+        },
+        {
+          "Name": "Id",
+          "Type": "System.Int32",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "id",
+          "StoreType": "integer",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Npgsql:ValueGenerationStrategy",
+              "Value": "IdentityAlwaysColumn"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "id"
+            }
+          ]
+        },
+        {
+          "Name": "IsActive",
+          "Type": "System.Boolean",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "is_active",
+          "StoreType": "boolean",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "True",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "is_active"
+            },
+            {
+              "Name": "Relational:DefaultValue",
+              "Value": "True"
+            }
+          ]
+        },
+        {
+          "Name": "SituationKey",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "situation_key",
+          "StoreType": "character varying(32)",
+          "Length": 32,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "32"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "situation_key"
+            }
+          ]
+        },
+        {
+          "Name": "SortOrder",
+          "Type": "System.Int16",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "sort_order",
+          "StoreType": "smallint",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "sort_order"
+            }
+          ]
+        },
+        {
+          "Name": "UpdatedAt",
+          "Type": "System.Nullable\u00601[System.DateTime]",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "updated_at",
+          "StoreType": "timestamp with time zone",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "updated_at"
+            }
+          ]
+        },
+        {
+          "Name": "UpdatedBy",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "updated_by",
+          "StoreType": "character varying(450)",
+          "Length": 450,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "450"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "updated_by"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "practices_pkey",
+          "Primary": true,
+          "Properties": [
+            "Id"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "practices_pkey"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "ix_practices_catalog_key",
+          "IsUnique": true,
+          "IsDescending": null,
+          "Properties": [
+            "CatalogKey"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "ix_practices_catalog_key"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": []
+    },
+    {
+      "Name": "Biozenses.Domain.Entities.PracticeContent",
+      "Table": "practice_contents",
+      "Schema": null,
+      "Comment": null,
+      "Filter": "entity =\u003E entity.IsActive",
+      "Annotations": [
+        {
+          "Name": "QueryFilter",
+          "Value": "entity =\u003E entity.IsActive"
+        },
+        {
+          "Name": "Relational:Schema",
+          "Value": null
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "practice_contents"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "AudioFile",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "audio_file",
+          "StoreType": "character varying(255)",
+          "Length": 255,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "255"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "audio_file"
+            }
+          ]
+        },
+        {
+          "Name": "CreatedAt",
+          "Type": "System.DateTime",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "created_at",
+          "StoreType": "timestamp with time zone",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "1/1/0001 00:00:00",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "created_at"
+            }
+          ]
+        },
+        {
+          "Name": "CreatedBy",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "created_by",
+          "StoreType": "character varying(450)",
+          "Length": 450,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "450"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "created_by"
+            }
+          ]
+        },
+        {
+          "Name": "Description",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "description",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "description"
+            }
+          ]
+        },
+        {
+          "Name": "Id",
+          "Type": "System.Int32",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "id",
+          "StoreType": "integer",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Npgsql:ValueGenerationStrategy",
+              "Value": "IdentityAlwaysColumn"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "id"
+            }
+          ]
+        },
+        {
+          "Name": "IsActive",
+          "Type": "System.Boolean",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "is_active",
+          "StoreType": "boolean",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "True",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "is_active"
+            },
+            {
+              "Name": "Relational:DefaultValue",
+              "Value": "True"
+            }
+          ]
+        },
+        {
+          "Name": "IsPublished",
+          "Type": "System.Boolean",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "is_published",
+          "StoreType": "boolean",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "False",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "is_published"
+            },
+            {
+              "Name": "Relational:DefaultValue",
+              "Value": "False"
+            }
+          ]
+        },
+        {
+          "Name": "Locale",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "locale",
+          "StoreType": "character varying(2)",
+          "Length": 2,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "2"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "locale"
+            }
+          ]
+        },
+        {
+          "Name": "PracticeId",
+          "Type": "System.Int32",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "practice_id",
+          "StoreType": "integer",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "practice_id"
+            }
+          ]
+        },
+        {
+          "Name": "TextFile",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "text_file",
+          "StoreType": "character varying(255)",
+          "Length": 255,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "255"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "text_file"
+            }
+          ]
+        },
+        {
+          "Name": "Title",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "title",
+          "StoreType": "character varying(200)",
+          "Length": 200,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "200"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "title"
+            }
+          ]
+        },
+        {
+          "Name": "UpdatedAt",
+          "Type": "System.Nullable\u00601[System.DateTime]",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "updated_at",
+          "StoreType": "timestamp with time zone",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "updated_at"
+            }
+          ]
+        },
+        {
+          "Name": "UpdatedBy",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "updated_by",
+          "StoreType": "character varying(450)",
+          "Length": 450,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "450"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "updated_by"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "practice_contents_pkey",
+          "Primary": true,
+          "Properties": [
+            "Id"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "practice_contents_pkey"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "ix_practice_contents_locale_practice_id",
+          "IsUnique": false,
+          "IsDescending": null,
+          "Properties": [
+            "Locale",
+            "PracticeId"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "ix_practice_contents_locale_practice_id"
+            }
+          ]
+        },
+        {
+          "Name": "ix_practice_contents_practice_id_locale",
+          "IsUnique": true,
+          "IsDescending": null,
+          "Properties": [
+            "PracticeId",
+            "Locale"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "ix_practice_contents_practice_id_locale"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": [
+        {
+          "Name": "fk_practice_contents_practice",
+          "IsRequired": true,
+          "IsUnique": false,
+          "IsOwnership": false,
+          "Properties": [
+            "PracticeId"
+          ],
+          "Target": "Biozenses.Domain.Entities.Practice",
+          "TargetProperties": [
+            "Id"
+          ],
+          "Delete": "ClientSetNull",
+          "Dependent": "Practice",
+          "Principal": "PracticeContents",
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "fk_practice_contents_practice"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Biozenses.Domain.Entities.UserProfile",
+      "Table": "user_profiles",
+      "Schema": null,
+      "Comment": null,
+      "Filter": "entity =\u003E entity.IsActive",
+      "Annotations": [
+        {
+          "Name": "QueryFilter",
+          "Value": "entity =\u003E entity.IsActive"
+        },
+        {
+          "Name": "Relational:Schema",
+          "Value": null
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "user_profiles"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "CreatedAt",
+          "Type": "System.DateTime",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "created_at",
+          "StoreType": "timestamp with time zone",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "1/1/0001 00:00:00",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "created_at"
+            }
+          ]
+        },
+        {
+          "Name": "CreatedBy",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "created_by",
+          "StoreType": "character varying(450)",
+          "Length": 450,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "450"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "created_by"
+            }
+          ]
+        },
+        {
+          "Name": "DisplayName",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "display_name",
+          "StoreType": "character varying(100)",
+          "Length": 100,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "100"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "display_name"
+            }
+          ]
+        },
+        {
+          "Name": "Id",
+          "Type": "System.Int32",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "id",
+          "StoreType": "integer",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Npgsql:ValueGenerationStrategy",
+              "Value": "IdentityAlwaysColumn"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "id"
+            }
+          ]
+        },
+        {
+          "Name": "IsActive",
+          "Type": "System.Boolean",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "is_active",
+          "StoreType": "boolean",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "True",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "is_active"
+            },
+            {
+              "Name": "Relational:DefaultValue",
+              "Value": "True"
+            }
+          ]
+        },
+        {
+          "Name": "PreferredDurationMinutes",
+          "Type": "System.Nullable\u00601[System.Int16]",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "preferred_duration_minutes",
+          "StoreType": "smallint",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "preferred_duration_minutes"
+            }
+          ]
+        },
+        {
+          "Name": "PreferredLocale",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "preferred_locale",
+          "StoreType": "character varying(2)",
+          "Length": 2,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "2"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "preferred_locale"
+            }
+          ]
+        },
+        {
+          "Name": "UpdatedAt",
+          "Type": "System.Nullable\u00601[System.DateTime]",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "updated_at",
+          "StoreType": "timestamp with time zone",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "updated_at"
+            }
+          ]
+        },
+        {
+          "Name": "UpdatedBy",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "updated_by",
+          "StoreType": "character varying(450)",
+          "Length": 450,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "450"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "updated_by"
+            }
+          ]
+        },
+        {
+          "Name": "UserId",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "user_id",
+          "StoreType": "character varying(450)",
+          "Length": 450,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "450"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "user_id"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "user_profiles_pkey",
+          "Primary": true,
+          "Properties": [
+            "Id"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "user_profiles_pkey"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "ix_user_profiles_user_id",
+          "IsUnique": true,
+          "IsDescending": null,
+          "Properties": [
+            "UserId"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "ix_user_profiles_user_id"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": []
+    },
+    {
+      "Name": "Biozenses.Infrastructure.Identity.ApplicationUser",
+      "Table": "AspNetUsers",
+      "Schema": "identity",
+      "Comment": null,
+      "Filter": null,
+      "Annotations": [
+        {
+          "Name": "Relational:Schema",
+          "Value": "identity"
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "AspNetUsers"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "AccessFailedCount",
+          "Type": "System.Int32",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "AccessFailedCount",
+          "StoreType": "integer",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "AccessFailedCount"
+            }
+          ]
+        },
+        {
+          "Name": "ConcurrencyStamp",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": true,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "ConcurrencyStamp",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "ConcurrencyStamp"
+            }
+          ]
+        },
+        {
+          "Name": "Email",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "Email",
+          "StoreType": "character varying(256)",
+          "Length": 256,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "256"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "Email"
+            }
+          ]
+        },
+        {
+          "Name": "EmailConfirmed",
+          "Type": "System.Boolean",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "EmailConfirmed",
+          "StoreType": "boolean",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "False",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "EmailConfirmed"
+            }
+          ]
+        },
+        {
+          "Name": "Id",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "Id",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "Id"
+            }
+          ]
+        },
+        {
+          "Name": "LockoutEnabled",
+          "Type": "System.Boolean",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "LockoutEnabled",
+          "StoreType": "boolean",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "False",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "LockoutEnabled"
+            }
+          ]
+        },
+        {
+          "Name": "LockoutEnd",
+          "Type": "System.Nullable\u00601[System.DateTimeOffset]",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "LockoutEnd",
+          "StoreType": "timestamp with time zone",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "LockoutEnd"
+            }
+          ]
+        },
+        {
+          "Name": "NormalizedEmail",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "NormalizedEmail",
+          "StoreType": "character varying(256)",
+          "Length": 256,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "256"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "NormalizedEmail"
+            }
+          ]
+        },
+        {
+          "Name": "NormalizedUserName",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "NormalizedUserName",
+          "StoreType": "character varying(256)",
+          "Length": 256,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "256"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "NormalizedUserName"
+            }
+          ]
+        },
+        {
+          "Name": "PasswordHash",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "PasswordHash",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "PasswordHash"
+            }
+          ]
+        },
+        {
+          "Name": "PhoneNumber",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "PhoneNumber",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "PhoneNumber"
+            }
+          ]
+        },
+        {
+          "Name": "PhoneNumberConfirmed",
+          "Type": "System.Boolean",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "PhoneNumberConfirmed",
+          "StoreType": "boolean",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "False",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "PhoneNumberConfirmed"
+            }
+          ]
+        },
+        {
+          "Name": "SecurityStamp",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "SecurityStamp",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "SecurityStamp"
+            }
+          ]
+        },
+        {
+          "Name": "TwoFactorEnabled",
+          "Type": "System.Boolean",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "TwoFactorEnabled",
+          "StoreType": "boolean",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "False",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "TwoFactorEnabled"
+            }
+          ]
+        },
+        {
+          "Name": "UserName",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "UserName",
+          "StoreType": "character varying(256)",
+          "Length": 256,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "256"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "UserName"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "pk_asp_net_users",
+          "Primary": true,
+          "Properties": [
+            "Id"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "pk_asp_net_users"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "EmailIndex",
+          "IsUnique": false,
+          "IsDescending": null,
+          "Properties": [
+            "NormalizedEmail"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "EmailIndex"
+            }
+          ]
+        },
+        {
+          "Name": "UserNameIndex",
+          "IsUnique": true,
+          "IsDescending": null,
+          "Properties": [
+            "NormalizedUserName"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "UserNameIndex"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": []
+    },
+    {
+      "Name": "Microsoft.AspNetCore.Identity.IdentityRole",
+      "Table": "AspNetRoles",
+      "Schema": "identity",
+      "Comment": null,
+      "Filter": null,
+      "Annotations": [
+        {
+          "Name": "Relational:Schema",
+          "Value": "identity"
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "AspNetRoles"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "ConcurrencyStamp",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": true,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "ConcurrencyStamp",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "ConcurrencyStamp"
+            }
+          ]
+        },
+        {
+          "Name": "Id",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "Id",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "Id"
+            }
+          ]
+        },
+        {
+          "Name": "Name",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "Name",
+          "StoreType": "character varying(256)",
+          "Length": 256,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "256"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "Name"
+            }
+          ]
+        },
+        {
+          "Name": "NormalizedName",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "NormalizedName",
+          "StoreType": "character varying(256)",
+          "Length": 256,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "MaxLength",
+              "Value": "256"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "NormalizedName"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "pk_asp_net_roles",
+          "Primary": true,
+          "Properties": [
+            "Id"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "pk_asp_net_roles"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "RoleNameIndex",
+          "IsUnique": true,
+          "IsDescending": null,
+          "Properties": [
+            "NormalizedName"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "RoleNameIndex"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": []
+    },
+    {
+      "Name": "Microsoft.AspNetCore.Identity.IdentityRoleClaim\u003Cstring\u003E",
+      "Table": "AspNetRoleClaims",
+      "Schema": "identity",
+      "Comment": null,
+      "Filter": null,
+      "Annotations": [
+        {
+          "Name": "Relational:Schema",
+          "Value": "identity"
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "AspNetRoleClaims"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "ClaimType",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "ClaimType",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "ClaimType"
+            }
+          ]
+        },
+        {
+          "Name": "ClaimValue",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "ClaimValue",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "ClaimValue"
+            }
+          ]
+        },
+        {
+          "Name": "Id",
+          "Type": "System.Int32",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "Id",
+          "StoreType": "integer",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Npgsql:ValueGenerationStrategy",
+              "Value": "IdentityByDefaultColumn"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "Id"
+            }
+          ]
+        },
+        {
+          "Name": "RoleId",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "RoleId",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "RoleId"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "pk_asp_net_role_claims",
+          "Primary": true,
+          "Properties": [
+            "Id"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "pk_asp_net_role_claims"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "ix_asp_net_role_claims_role_id",
+          "IsUnique": false,
+          "IsDescending": null,
+          "Properties": [
+            "RoleId"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "ix_asp_net_role_claims_role_id"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": [
+        {
+          "Name": "fk_asp_net_role_claims_asp_net_roles_role_id",
+          "IsRequired": true,
+          "IsUnique": false,
+          "IsOwnership": false,
+          "Properties": [
+            "RoleId"
+          ],
+          "Target": "Microsoft.AspNetCore.Identity.IdentityRole",
+          "TargetProperties": [
+            "Id"
+          ],
+          "Delete": "Cascade",
+          "Dependent": null,
+          "Principal": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "fk_asp_net_role_claims_asp_net_roles_role_id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Microsoft.AspNetCore.Identity.IdentityUserClaim\u003Cstring\u003E",
+      "Table": "AspNetUserClaims",
+      "Schema": "identity",
+      "Comment": null,
+      "Filter": null,
+      "Annotations": [
+        {
+          "Name": "Relational:Schema",
+          "Value": "identity"
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "AspNetUserClaims"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "ClaimType",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "ClaimType",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "ClaimType"
+            }
+          ]
+        },
+        {
+          "Name": "ClaimValue",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "ClaimValue",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "ClaimValue"
+            }
+          ]
+        },
+        {
+          "Name": "Id",
+          "Type": "System.Int32",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "OnAdd",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "Id",
+          "StoreType": "integer",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": "0",
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Npgsql:ValueGenerationStrategy",
+              "Value": "IdentityByDefaultColumn"
+            },
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "Id"
+            }
+          ]
+        },
+        {
+          "Name": "UserId",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "UserId",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "UserId"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "pk_asp_net_user_claims",
+          "Primary": true,
+          "Properties": [
+            "Id"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "pk_asp_net_user_claims"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "ix_asp_net_user_claims_user_id",
+          "IsUnique": false,
+          "IsDescending": null,
+          "Properties": [
+            "UserId"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "ix_asp_net_user_claims_user_id"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": [
+        {
+          "Name": "fk_asp_net_user_claims_asp_net_users_user_id",
+          "IsRequired": true,
+          "IsUnique": false,
+          "IsOwnership": false,
+          "Properties": [
+            "UserId"
+          ],
+          "Target": "Biozenses.Infrastructure.Identity.ApplicationUser",
+          "TargetProperties": [
+            "Id"
+          ],
+          "Delete": "Cascade",
+          "Dependent": null,
+          "Principal": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "fk_asp_net_user_claims_asp_net_users_user_id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Microsoft.AspNetCore.Identity.IdentityUserLogin\u003Cstring\u003E",
+      "Table": "AspNetUserLogins",
+      "Schema": "identity",
+      "Comment": null,
+      "Filter": null,
+      "Annotations": [
+        {
+          "Name": "Relational:Schema",
+          "Value": "identity"
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "AspNetUserLogins"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "LoginProvider",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "LoginProvider",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "LoginProvider"
+            }
+          ]
+        },
+        {
+          "Name": "ProviderDisplayName",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "ProviderDisplayName",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "ProviderDisplayName"
+            }
+          ]
+        },
+        {
+          "Name": "ProviderKey",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "ProviderKey",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "ProviderKey"
+            }
+          ]
+        },
+        {
+          "Name": "UserId",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "UserId",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "UserId"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "pk_asp_net_user_logins",
+          "Primary": true,
+          "Properties": [
+            "LoginProvider",
+            "ProviderKey"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "pk_asp_net_user_logins"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "ix_asp_net_user_logins_user_id",
+          "IsUnique": false,
+          "IsDescending": null,
+          "Properties": [
+            "UserId"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "ix_asp_net_user_logins_user_id"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": [
+        {
+          "Name": "fk_asp_net_user_logins_asp_net_users_user_id",
+          "IsRequired": true,
+          "IsUnique": false,
+          "IsOwnership": false,
+          "Properties": [
+            "UserId"
+          ],
+          "Target": "Biozenses.Infrastructure.Identity.ApplicationUser",
+          "TargetProperties": [
+            "Id"
+          ],
+          "Delete": "Cascade",
+          "Dependent": null,
+          "Principal": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "fk_asp_net_user_logins_asp_net_users_user_id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Microsoft.AspNetCore.Identity.IdentityUserRole\u003Cstring\u003E",
+      "Table": "AspNetUserRoles",
+      "Schema": "identity",
+      "Comment": null,
+      "Filter": null,
+      "Annotations": [
+        {
+          "Name": "Relational:Schema",
+          "Value": "identity"
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "AspNetUserRoles"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "RoleId",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "RoleId",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "RoleId"
+            }
+          ]
+        },
+        {
+          "Name": "UserId",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "UserId",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "UserId"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "pk_asp_net_user_roles",
+          "Primary": true,
+          "Properties": [
+            "UserId",
+            "RoleId"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "pk_asp_net_user_roles"
+            }
+          ]
+        }
+      ],
+      "Indexes": [
+        {
+          "Name": "ix_asp_net_user_roles_role_id",
+          "IsUnique": false,
+          "IsDescending": null,
+          "Properties": [
+            "RoleId"
+          ],
+          "Filter": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "ix_asp_net_user_roles_role_id"
+            }
+          ]
+        }
+      ],
+      "ForeignKeys": [
+        {
+          "Name": "fk_asp_net_user_roles_asp_net_roles_role_id",
+          "IsRequired": true,
+          "IsUnique": false,
+          "IsOwnership": false,
+          "Properties": [
+            "RoleId"
+          ],
+          "Target": "Microsoft.AspNetCore.Identity.IdentityRole",
+          "TargetProperties": [
+            "Id"
+          ],
+          "Delete": "Cascade",
+          "Dependent": null,
+          "Principal": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "fk_asp_net_user_roles_asp_net_roles_role_id"
+            }
+          ]
+        },
+        {
+          "Name": "fk_asp_net_user_roles_asp_net_users_user_id",
+          "IsRequired": true,
+          "IsUnique": false,
+          "IsOwnership": false,
+          "Properties": [
+            "UserId"
+          ],
+          "Target": "Biozenses.Infrastructure.Identity.ApplicationUser",
+          "TargetProperties": [
+            "Id"
+          ],
+          "Delete": "Cascade",
+          "Dependent": null,
+          "Principal": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "fk_asp_net_user_roles_asp_net_users_user_id"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Name": "Microsoft.AspNetCore.Identity.IdentityUserToken\u003Cstring\u003E",
+      "Table": "AspNetUserTokens",
+      "Schema": "identity",
+      "Comment": null,
+      "Filter": null,
+      "Annotations": [
+        {
+          "Name": "Relational:Schema",
+          "Value": "identity"
+        },
+        {
+          "Name": "Relational:TableName",
+          "Value": "AspNetUserTokens"
+        },
+        {
+          "Name": "RelationshipDiscoveryConvention:NavigationCandidates",
+          "Value": "System.Collections.Immutable.ImmutableSortedDictionary\u00602[System.Reflection.PropertyInfo,System.ValueTuple\u00602[System.Type,System.Nullable\u00601[System.Boolean]]]"
+        }
+      ],
+      "Properties": [
+        {
+          "Name": "LoginProvider",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "LoginProvider",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "LoginProvider"
+            }
+          ]
+        },
+        {
+          "Name": "Name",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "Name",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "Name"
+            }
+          ]
+        },
+        {
+          "Name": "UserId",
+          "Type": "System.String",
+          "IsNullable": false,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Throw",
+          "Column": "UserId",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "UserId"
+            }
+          ]
+        },
+        {
+          "Name": "Value",
+          "Type": "System.String",
+          "IsNullable": true,
+          "IsConcurrencyToken": false,
+          "Generation": "Never",
+          "BeforeSave": "Save",
+          "AfterSave": "Save",
+          "Column": "Value",
+          "StoreType": "text",
+          "Length": null,
+          "Precision": null,
+          "Scale": null,
+          "Default": null,
+          "DefaultSql": null,
+          "ComputedSql": null,
+          "Annotations": [
+            {
+              "Name": "Relational:ColumnName",
+              "Value": "Value"
+            }
+          ]
+        }
+      ],
+      "Keys": [
+        {
+          "Name": "pk_asp_net_user_tokens",
+          "Primary": true,
+          "Properties": [
+            "UserId",
+            "LoginProvider",
+            "Name"
+          ],
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "pk_asp_net_user_tokens"
+            }
+          ]
+        }
+      ],
+      "Indexes": [],
+      "ForeignKeys": [
+        {
+          "Name": "fk_asp_net_user_tokens_asp_net_users_user_id",
+          "IsRequired": true,
+          "IsUnique": false,
+          "IsOwnership": false,
+          "Properties": [
+            "UserId"
+          ],
+          "Target": "Biozenses.Infrastructure.Identity.ApplicationUser",
+          "TargetProperties": [
+            "Id"
+          ],
+          "Delete": "Cascade",
+          "Dependent": null,
+          "Principal": null,
+          "Annotations": [
+            {
+              "Name": "Relational:Name",
+              "Value": "fk_asp_net_user_tokens_asp_net_users_user_id"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "PublicApi": [
+    {
+      "Name": "Biozenses.Application.Common.Interfaces.IApplicationDbContext",
+      "Base": null,
+      "Interfaces": [],
+      "Constructors": [],
+      "Properties": [
+        {
+          "Name": "Database",
+          "Type": "Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade",
+          "CanRead": true,
+          "CanWrite": false,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": true
+        },
+        {
+          "Name": "PracticeContents",
+          "Type": "Microsoft.EntityFrameworkCore.DbSet\u00601[Biozenses.Domain.Entities.PracticeContent]",
+          "CanRead": true,
+          "CanWrite": false,
+          "Nullable": "NotNull",
+          "GenericNullability": [
+            "NotNull"
+          ],
+          "Virtual": true
+        },
+        {
+          "Name": "Practices",
+          "Type": "Microsoft.EntityFrameworkCore.DbSet\u00601[Biozenses.Domain.Entities.Practice]",
+          "CanRead": true,
+          "CanWrite": false,
+          "Nullable": "NotNull",
+          "GenericNullability": [
+            "NotNull"
+          ],
+          "Virtual": true
+        },
+        {
+          "Name": "UserProfiles",
+          "Type": "Microsoft.EntityFrameworkCore.DbSet\u00601[Biozenses.Domain.Entities.UserProfile]",
+          "CanRead": true,
+          "CanWrite": false,
+          "Nullable": "NotNull",
+          "GenericNullability": [
+            "NotNull"
+          ],
+          "Virtual": true
+        }
+      ],
+      "Methods": [
+        "SaveChangesAsync:System.Threading.Tasks.Task\u00601[System.Int32](System.Threading.CancellationToken:True)"
+      ]
+    },
+    {
+      "Name": "Biozenses.Domain.Entities.Practice",
+      "Base": "System.Object",
+      "Interfaces": [],
+      "Constructors": [
+        ""
+      ],
+      "Properties": [
+        {
+          "Name": "AccessLevel",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "CatalogKey",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "CreatedAt",
+          "Type": "System.DateTime",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "CreatedBy",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "DurationSeconds",
+          "Type": "System.Int32",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "Id",
+          "Type": "System.Int32",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "IsActive",
+          "Type": "System.Boolean",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "PracticeContents",
+          "Type": "System.Collections.Generic.ICollection\u00601[Biozenses.Domain.Entities.PracticeContent]",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [
+            "NotNull"
+          ],
+          "Virtual": true
+        },
+        {
+          "Name": "SituationKey",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "Nullable",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "SortOrder",
+          "Type": "System.Int16",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "UpdatedAt",
+          "Type": "System.Nullable\u00601[System.DateTime]",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "Nullable",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "UpdatedBy",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "Nullable",
+          "GenericNullability": [],
+          "Virtual": false
+        }
+      ],
+      "Methods": []
+    },
+    {
+      "Name": "Biozenses.Domain.Entities.PracticeContent",
+      "Base": "System.Object",
+      "Interfaces": [],
+      "Constructors": [
+        ""
+      ],
+      "Properties": [
+        {
+          "Name": "AudioFile",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "CreatedAt",
+          "Type": "System.DateTime",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "CreatedBy",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "Description",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "Id",
+          "Type": "System.Int32",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "IsActive",
+          "Type": "System.Boolean",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "IsPublished",
+          "Type": "System.Boolean",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "Locale",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "Practice",
+          "Type": "Biozenses.Domain.Entities.Practice",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": true
+        },
+        {
+          "Name": "PracticeId",
+          "Type": "System.Int32",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "TextFile",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "Title",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "UpdatedAt",
+          "Type": "System.Nullable\u00601[System.DateTime]",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "Nullable",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "UpdatedBy",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "Nullable",
+          "GenericNullability": [],
+          "Virtual": false
+        }
+      ],
+      "Methods": []
+    },
+    {
+      "Name": "Biozenses.Domain.Entities.UserProfile",
+      "Base": "System.Object",
+      "Interfaces": [],
+      "Constructors": [
+        ""
+      ],
+      "Properties": [
+        {
+          "Name": "CreatedAt",
+          "Type": "System.DateTime",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "CreatedBy",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "DisplayName",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "Id",
+          "Type": "System.Int32",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "IsActive",
+          "Type": "System.Boolean",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "PreferredDurationMinutes",
+          "Type": "System.Nullable\u00601[System.Int16]",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "Nullable",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "PreferredLocale",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "UpdatedAt",
+          "Type": "System.Nullable\u00601[System.DateTime]",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "Nullable",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "UpdatedBy",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "Nullable",
+          "GenericNullability": [],
+          "Virtual": false
+        },
+        {
+          "Name": "UserId",
+          "Type": "System.String",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [],
+          "Virtual": false
+        }
+      ],
+      "Methods": []
+    },
+    {
+      "Name": "Biozenses.Infrastructure.Persistence.Contexts.ApplicationDbContext",
+      "Base": "Microsoft.AspNetCore.Identity.EntityFrameworkCore.IdentityDbContext\u00601[Biozenses.Infrastructure.Identity.ApplicationUser]",
+      "Interfaces": [
+        "Biozenses.Application.Common.Interfaces.IApplicationDbContext",
+        "Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure\u00601[System.IServiceProvider]",
+        "Microsoft.EntityFrameworkCore.Infrastructure.IResettableService",
+        "Microsoft.EntityFrameworkCore.Internal.IDbContextDependencies",
+        "Microsoft.EntityFrameworkCore.Internal.IDbContextPoolable",
+        "Microsoft.EntityFrameworkCore.Internal.IDbSetCache",
+        "System.IAsyncDisposable",
+        "System.IDisposable"
+      ],
+      "Constructors": [
+        "Microsoft.EntityFrameworkCore.DbContextOptions\u00601[Biozenses.Infrastructure.Persistence.Contexts.ApplicationDbContext],Biozenses.Application.Common.Interfaces.ICurrentUserService"
+      ],
+      "Properties": [
+        {
+          "Name": "PracticeContents",
+          "Type": "Microsoft.EntityFrameworkCore.DbSet\u00601[Biozenses.Domain.Entities.PracticeContent]",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [
+            "NotNull"
+          ],
+          "Virtual": true
+        },
+        {
+          "Name": "Practices",
+          "Type": "Microsoft.EntityFrameworkCore.DbSet\u00601[Biozenses.Domain.Entities.Practice]",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [
+            "NotNull"
+          ],
+          "Virtual": true
+        },
+        {
+          "Name": "UserProfiles",
+          "Type": "Microsoft.EntityFrameworkCore.DbSet\u00601[Biozenses.Domain.Entities.UserProfile]",
+          "CanRead": true,
+          "CanWrite": true,
+          "Nullable": "NotNull",
+          "GenericNullability": [
+            "NotNull"
+          ],
+          "Virtual": true
+        }
+      ],
+      "Methods": [
+        "SaveChangesAsync:System.Threading.Tasks.Task\u00601[System.Int32](System.Threading.CancellationToken:True)"
+      ]
+    }
+  ]
+}

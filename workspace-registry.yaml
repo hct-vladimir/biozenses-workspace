@@ -47,7 +47,7 @@ stack_posture:
   migration_review_date: 2026-10-30
   backend_migration_timing: after the controlled pilot; .NET 8 retained by founder decision on 2026-09-13
   backend_support_end: 2026-11-10
-  backend_migration_decision: engineering/specs/TS-BZS-002-b2c-foundation-clean-database-bilingual-catalog.md
+  backend_migration_decision: engineering/archive/TS-BZS-002-b2c-foundation-clean-database-bilingual-catalog.md
 
 repositories:
   web:

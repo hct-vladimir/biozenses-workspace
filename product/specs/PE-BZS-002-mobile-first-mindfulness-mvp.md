@@ -4,13 +4,13 @@ type: product-epic
 template_id: TEMPLATE-PRODUCT-EPIC
 product_id: PE-BZS-002
 version: 0.4.3
-status: Ready for Technical Specification
+status: In Delivery
 owner: BZS founder
 stakeholders:
   - BZS engineering maintainers
 target_horizon: Bolivia phase-zero MVP by 2026-09-30
 created: 2026-09-10
-last_reviewed: 2026-09-16
+last_reviewed: 2026-11-27
 ---
 
 # PE-BZS-002: Mobile-First Mindfulness MVP

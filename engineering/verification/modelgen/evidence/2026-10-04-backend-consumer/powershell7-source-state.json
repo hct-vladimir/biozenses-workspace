@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "technicalSpec": "TS-BZS-005",
+  "timestampUtc": "2026-10-04T22:08:57.005Z",
+  "environment": "Backend-owned local Windows x64 consumer; offline EF metadata inspection; no database connection",
+  "powershell": {
+    "version": "7.6.5",
+    "edition": "Core"
+  },
+  "sourceState": {
+    "api": {
+      "root": "C:/dev/portfolio/biozenses/biozenses-api",
+      "head": "bc72044bfb0716b0fd32ece0453ba716134ada0e",
+      "branch": "master",
+      "status": " M .gitignore\n M AGENTS.md\n M README.md\n M docs/STANDARDS_INDEX.md\n?? .config/modelgen/\n?? scripts/Modelgen.ps1\n?? toolkit-lock.yaml\n?? tools/"
+    },
+    "ddl": {
+      "root": "C:/dev/portfolio/biozenses/biozenses-db",
+      "head": "516b1fbb4ea5b2b0211099c228f3d4a00f5fcf65",
+      "branch": "main",
+      "status": ""
+    },
+    "workspace": {
+      "root": "C:/dev/portfolio/biozenses",
+      "head": "ae506fc3d462c2b2ff0488ba2929f8c212e33fec",
+      "branch": "main",
+      "status": " M README.md\n M engineering/specs/README.md\n M tools/validate.mjs\n?? engineering/archive/TS-BZS-003-offline-rust-model-generator-pilot.md\n?? engineering/archive/TS-BZS-004-toolkit-modelgen-consumer.md\n?? engineering/archive/modelgen-workspace-consumer/\n?? engineering/experiments/\n?? engineering/specs/TS-BZS-005-backend-modelgen-consumer.md\n?? engineering/tooling/\n?? engineering/verification/\n?? toolkit-lock.yaml\n?? tools/modelgen-resolve.mjs\n?? tools/modelgen.ps1"
+    }
+  },
+  "input": {
+    "ddlPath": "C:\\dev\\portfolio\\biozenses\\biozenses-db\\scripts\\core\\create_all_tables_v1.sql",
+    "sha256": "101b60f4fceb4828e6338f68f24e0ce6376c8d53d1ff0013514ae1cdfcecd296"
+  },
+  "toolkit": {
+    "id": "saas-toolkit",
+    "version": "0.1.0",
+    "target": "x86_64-pc-windows-gnu",
+    "delivery": "verified_local_build",
+    "executable": ".cache/toolkit/076b4f27dfd8e84588a23396356309b139a52167c20710d277136504aba27afe/saas-toolkit.exe",
+    "artifact_sha256": "076b4f27dfd8e84588a23396356309b139a52167c20710d277136504aba27afe",
+    "generator_sha256": "39bfb01305be026b51dc29bcbce1db879a6afe10382cf19d9cb6d0ef62555a41",
+    "remote_release": null
+  },
+  "validationSources": {
+    "scripts/Modelgen.ps1": "39aa29ceda65584b6a28d9b555cc1ff81888eb5e0492fa596c64fae2d05558b6",
+    "toolkit-lock.yaml": "7f7be84d6af34f47214859d38b978a4e40adaa1767293434702839b5d3776350",
+    ".config/modelgen/biozenses-ef8.json": "be9a3d0914282f8a9de472b3a4924c8318b6240967f619eed7c9ca55490bb53d",
+    "tools/modelgen/consumer.mjs": "4b3b7bd84cf1d5082b0ba491fe6d83f1a15e5489518b07ea872704ae9773817e",
+    "tools/modelgen/resolve.mjs": "77710462f3396619f5b6b013acf66e3698ea7d4a176c24b3a0704d43b99b6290",
+    "tools/modelgen/compare.mjs": "f7180f859f106980c1b8706e79123ca893f19c507b4108f05a4838d16e04bcda",
+    "tools/modelgen/snapshot.mjs": "f9426dbab500e84b2d906885ff92698b988606de2d8eaef11ba64336b2e363ab",
+    "tools/modelgen/package.json": "a4622c108c227261c0ec356aa7419febcc41286a80246e600904251def6a7f7d",
+    "tools/modelgen/package-lock.json": "61a2d36c1350478eb2d7505f6aa7216ade5a81d3da2c04dcc542c690bfd38d42",
+    "tools/modelgen/verify/Verify.csproj": "c8af807095ba35f93daaa69ca1b6741a130d19b1486a25bfd3b1a1eaff0ac691",
+    "tools/modelgen/verify/Program.cs": "28c2042507b467eb7f36a177c5411f03e78a913ce28bcc36d0414280bf1d353a",
+    "tools/modelgen/verify/packages.lock.json": "d8f95e6f835e3eea128cd9e895c9cee64b35b2660b966016f5b25d6835fb3ae8",
+    "tools/modelgen/verify/global.json": "0a15550b7b496f0eb8ea6e405da955cf264bf519fb0fb60dd8a7e25967bbca5d"
+  },
+  "manifest": {
+    "files": {
+      "ApplicationDbContext.cs": "2b046687cfa00ab79a7ab60f89d0232a524917a095bc9d1a37d2a35d32e59a5d",
+      "Entities/Practice.cs": "48c47aeccc96f9d02a722c883ae9626a84e238e6eb9a4aedf604e4665e4ff05b",
+      "Entities/PracticeContent.cs": "2c21fec31ec88139d0ab6e72e48d664a47f5d6bc45e1958003c51b7c3efb5ca7",
+      "Entities/UserProfile.cs": "6a81f114fe7bace4fa9a9b37bb7eacf50ae5174b24800306e425c6cf1e54b5bd",
+      "IApplicationDbContext.cs": "889fcb53a3e770c1778940ce408570ecebc9392527de732f224b6d5be98b4434",
+      "model.json": "179be3e054bc583b76b9b3bc80ec36c627c4abc2059404503e181e6f7efa836a"
+    },
+    "generator": "saas-toolkit/modelgen",
+    "generator_sha256": "39bfb01305be026b51dc29bcbce1db879a6afe10382cf19d9cb6d0ef62555a41",
+    "generator_version": "0.1.0",
+    "input_sha256": "101b60f4fceb4828e6338f68f24e0ce6376c8d53d1ff0013514ae1cdfcecd296",
+    "profile_sha256": "be9a3d0914282f8a9de472b3a4924c8318b6240967f619eed7c9ca55490bb53d",
+    "version": 2
+  },
+  "claims": {
+    "semanticParity": true,
+    "publicApiParity": true,
+    "structuralChecks": 45,
+    "structuralChecksPass": true,
+    "repeatability": true,
+    "check": true,
+    "checkDriftWithoutWrites": true,
+    "unsupportedNoOutput": true,
+    "tamperedExecutableRejected": true
+  },
+  "limitations": [
+    "Current EF baseline parity, not PostgreSQL or fresh scaffold equivalence",
+    "Local GNU binary, no distributed release or broader platform verification",
+    "Known Identity/index/constraint gaps retained",
+    "Serialized non-atomic publication; use a fresh isolated output for recovery",
+    "Offline NuGet audit disabled for this harness restore only"
+  ]
+}

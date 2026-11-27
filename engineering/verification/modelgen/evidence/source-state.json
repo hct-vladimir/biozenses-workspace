@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "technicalSpec": "TS-BZS-004",
+  "timestampUtc": "2026-10-04T17:27:05.339Z",
+  "environment": "Local Windows x64, offline EF provider model inspection, no connections",
+  "sourceState": {
+    "workspace": {
+      "head": "ae506fc3d462c2b2ff0488ba2929f8c212e33fec",
+      "branch": "main",
+      "status": " M README.md\n M engineering/specs/README.md\n M tools/validate.mjs\n?? engineering/archive/TS-BZS-003-offline-rust-model-generator-pilot.md\n?? engineering/archive/TS-BZS-004-toolkit-modelgen-consumer.md\n?? engineering/experiments/\n?? engineering/tooling/\n?? engineering/verification/\n?? toolkit-lock.yaml\n?? tools/modelgen-resolve.mjs\n?? tools/modelgen.ps1"
+    },
+    "api": {
+      "head": "bc72044bfb0716b0fd32ece0453ba716134ada0e",
+      "branch": "master",
+      "status": ""
+    },
+    "db": {
+      "head": "516b1fbb4ea5b2b0211099c228f3d4a00f5fcf65",
+      "branch": "main",
+      "status": ""
+    }
+  },
+  "toolkit": {
+    "id": "saas-toolkit",
+    "version": "0.1.0",
+    "target": "x86_64-pc-windows-gnu",
+    "delivery": "verified_local_build",
+    "executable": ".cache/toolkit/076b4f27dfd8e84588a23396356309b139a52167c20710d277136504aba27afe/saas-toolkit.exe",
+    "artifact_sha256": "076b4f27dfd8e84588a23396356309b139a52167c20710d277136504aba27afe",
+    "generator_sha256": "39bfb01305be026b51dc29bcbce1db879a6afe10382cf19d9cb6d0ef62555a41",
+    "remote_release": null
+  },
+  "validationSources": {
+    "tools/modelgen.ps1": "8ef2799077b2155f0253003e72f9e4658cdc5e11332a17a4b5953ff6e80cb595",
+    "tools/modelgen-resolve.mjs": "55a097b5a7f22fd81f14bfc75de939ee5fd0c57b3cb260051e735a05664873ba",
+    "toolkit-lock.yaml": "7f7be84d6af34f47214859d38b978a4e40adaa1767293434702839b5d3776350",
+    "engineering/tooling/modelgen/biozenses-ef8.json": "be9a3d0914282f8a9de472b3a4924c8318b6240967f619eed7c9ca55490bb53d",
+    "engineering/verification/modelgen/Verify.csproj": "45551906c97f414cf6ef14e9c71c96ba39b569ee4bb8a58d412eefc1295c2678",
+    "engineering/verification/modelgen/Program.cs": "28c2042507b467eb7f36a177c5411f03e78a913ce28bcc36d0414280bf1d353a",
+    "engineering/verification/modelgen/packages.lock.json": "d8f95e6f835e3eea128cd9e895c9cee64b35b2660b966016f5b25d6835fb3ae8",
+    "engineering/verification/modelgen/global.json": "0a15550b7b496f0eb8ea6e405da955cf264bf519fb0fb60dd8a7e25967bbca5d",
+    "engineering/verification/modelgen/compare.mjs": "194e522bd299a0df401132608122fb3f9923a1e3cf7b8c4d8a8b3e2b2b897b79",
+    "engineering/verification/modelgen/snapshot.mjs": "f072ab293721ca72a73f50aef7db65633521a8be4bef331f4f8a973e835a1663"
+  },
+  "manifest": {
+    "files": {
+      "ApplicationDbContext.cs": "2b046687cfa00ab79a7ab60f89d0232a524917a095bc9d1a37d2a35d32e59a5d",
+      "Entities/Practice.cs": "48c47aeccc96f9d02a722c883ae9626a84e238e6eb9a4aedf604e4665e4ff05b",
+      "Entities/PracticeContent.cs": "2c21fec31ec88139d0ab6e72e48d664a47f5d6bc45e1958003c51b7c3efb5ca7",
+      "Entities/UserProfile.cs": "6a81f114fe7bace4fa9a9b37bb7eacf50ae5174b24800306e425c6cf1e54b5bd",
+      "IApplicationDbContext.cs": "889fcb53a3e770c1778940ce408570ecebc9392527de732f224b6d5be98b4434",
+      "model.json": "179be3e054bc583b76b9b3bc80ec36c627c4abc2059404503e181e6f7efa836a"
+    },
+    "generator": "saas-toolkit/modelgen",
+    "generator_sha256": "39bfb01305be026b51dc29bcbce1db879a6afe10382cf19d9cb6d0ef62555a41",
+    "generator_version": "0.1.0",
+    "input_sha256": "101b60f4fceb4828e6338f68f24e0ce6376c8d53d1ff0013514ae1cdfcecd296",
+    "profile_sha256": "be9a3d0914282f8a9de472b3a4924c8318b6240967f619eed7c9ca55490bb53d",
+    "version": 2
+  },
+  "claims": {
+    "semanticParity": true,
+    "publicApiParity": true,
+    "structuralChecks": 45,
+    "structuralChecksPass": true,
+    "repeatability": true,
+    "check": true,
+    "checkDriftWithoutWrites": true,
+    "unsupportedNoOutput": true,
+    "tamperedExecutableRejected": true
+  },
+  "limitations": [
+    "Current EF baseline parity, not PostgreSQL or fresh scaffold equivalence",
+    "Local GNU binary, no distributed release or MSVC/macOS/Linux verification",
+    "Known Identity/index/constraint gaps retained",
+    "Serialized non-atomic publication; recover in a fresh isolated output",
+    "Offline NuGet audit disabled for this harness only"
+  ]
+}

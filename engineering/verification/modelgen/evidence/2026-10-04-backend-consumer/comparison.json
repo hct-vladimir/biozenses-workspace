@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "semanticParity": true,
+  "publicApiParity": true,
+  "entityCount": 10,
+  "applicationEntityCount": 3,
+  "differences": [],
+  "textual": [
+    {
+      "file": "Entities/Practice.cs",
+      "byteIdentical": false,
+      "baselineSha256": "cad748b40f203e639a7d47dbfab0a3d952e0c57be5b279171d75361f02b02618",
+      "candidateSha256": "48c47aeccc96f9d02a722c883ae9626a84e238e6eb9a4aedf604e4665e4ff05b"
+    },
+    {
+      "file": "Entities/PracticeContent.cs",
+      "byteIdentical": false,
+      "baselineSha256": "54d9291b2b3b50b601b31a01c1e0d9eb9eab7ae9ed85e8dcd3d5ccc0e625425a",
+      "candidateSha256": "2c21fec31ec88139d0ab6e72e48d664a47f5d6bc45e1958003c51b7c3efb5ca7"
+    },
+    {
+      "file": "Entities/UserProfile.cs",
+      "byteIdentical": false,
+      "baselineSha256": "bfa0ee10329848f3b089754f65e5e1d906e7926c9a00cedf4e0f7f0b99803c8b",
+      "candidateSha256": "6a81f114fe7bace4fa9a9b37bb7eacf50ae5174b24800306e425c6cf1e54b5bd"
+    },
+    {
+      "file": "ApplicationDbContext.cs",
+      "byteIdentical": false,
+      "baselineSha256": "b2898a4654d4af5131918d3890de14907264858969160f1d0c27838819ca8fae",
+      "candidateSha256": "2b046687cfa00ab79a7ab60f89d0232a524917a095bc9d1a37d2a35d32e59a5d"
+    },
+    {
+      "file": "IApplicationDbContext.cs",
+      "byteIdentical": false,
+      "baselineSha256": "8f67c1162b34423a755e7156f4cf212a66d74f9cf487907560b11149b186d62d",
+      "candidateSha256": "889fcb53a3e770c1778940ce408570ecebc9392527de732f224b6d5be98b4434"
+    }
+  ],
+  "dependencyTypeDifferences": [
+    {
+      "column": "identity.AspNetRoleClaims.RoleId",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetRoles.Id",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserClaims.UserId",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserLogins.LoginProvider",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserLogins.ProviderKey",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserLogins.UserId",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserRoles.UserId",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserRoles.RoleId",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserTokens.UserId",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserTokens.LoginProvider",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUserTokens.Name",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    },
+    {
+      "column": "identity.AspNetUsers.Id",
+      "ddlType": "varchar",
+      "ddlLength": 450,
+      "efStoreType": "text",
+      "efLength": null
+    }
+  ],
+  "ddlChecks": [
+    {
+      "contract": "public.practice_contents",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.id",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.practice_id",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.locale",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.title",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.description",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.audio_file",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.text_file",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.is_published",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.is_active",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.created_at",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.created_by",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.updated_at",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.updated_by",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.primary_key",
+      "pass": true
+    },
+    {
+      "contract": "public.practice_contents.idx_practice_contents_locale_practice_id",
+      "pass": true,
+      "nameMatches": false,
+      "expectedName": "idx_practice_contents_locale_practice_id",
+      "actualName": "ix_practice_contents_locale_practice_id"
+    },
+    {
+      "contract": "public.practice_contents.uq_practice_contents_practice_id_locale",
+      "pass": true,
+      "nameMatches": false,
+      "expectedName": "uq_practice_contents_practice_id_locale",
+      "actualName": "ix_practice_contents_practice_id_locale"
+    },
+    {
+      "contract": "public.practice_contents.fk_practice_contents_practice",
+      "pass": true
+    },
+    {
+      "contract": "public.practices",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.id",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.catalog_key",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.access_level",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.duration_seconds",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.situation_key",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.sort_order",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.is_active",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.created_at",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.created_by",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.updated_at",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.updated_by",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.primary_key",
+      "pass": true
+    },
+    {
+      "contract": "public.practices.uq_practices_catalog_key",
+      "pass": true,
+      "nameMatches": false,
+      "expectedName": "uq_practices_catalog_key",
+      "actualName": "ix_practices_catalog_key"
+    },
+    {
+      "contract": "public.user_profiles",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.id",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.user_id",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.display_name",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.preferred_locale",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.preferred_duration_minutes",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.is_active",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.created_at",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.created_by",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.updated_at",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.updated_by",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.primary_key",
+      "pass": true
+    },
+    {
+      "contract": "public.user_profiles.uq_user_profiles_user_id",
+      "pass": true,
+      "nameMatches": false,
+      "expectedName": "uq_user_profiles_user_id",
+      "actualName": "ix_user_profiles_user_id"
+    }
+  ],
+  "ddlStructuralChecksPass": true,
+  "ddlExactIndexNamesMatch": false,
+  "knownGaps": [
+    {
+      "code": "EXTERNAL_FK",
+      "constraint": "fk_user_profiles_identity_user",
+      "observedEfForeignKeys": 0,
+      "message": "DDL relationship retained in IR; absent from both current and candidate EF models."
+    },
+    {
+      "code": "UNIQUE_CONSTRAINT_INDEX",
+      "message": "DDL UNIQUE constraints preserved in IR; baseline-compatible EF models express them as unique indexes, not alternate keys."
+    },
+    {
+      "code": "UPDATE_ACTION",
+      "message": "IR retains FK update actions; EF relationship metadata has no equivalent update-action contract."
+    },
+    {
+      "code": "INDEX_NAMES",
+      "message": "UseSnakeCaseNamingConvention changes all four public index database names in both models; see nameMatches/expectedName/actualName in ddlChecks."
+    },
+    {
+      "code": "IDENTITY_CUSTOM_TYPES",
+      "message": "Excluded Identity DDL uses varchar(450) where existing custom Identity EF mappings use text for multiple identifiers; see dependencyTypeDifferences. Existing integration is preserved, not certified against DDL."
+    },
+    {
+      "code": "POSTGRESQL_NOT_RUN",
+      "message": "No server conformance or fresh normal-scaffold parity is claimed."
+    }
+  ]
+}

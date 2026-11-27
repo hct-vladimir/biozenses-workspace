@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import YAML from 'yaml';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -9,6 +10,14 @@ const required = [
   'product/archive/PE-BZS-001-meditation-experience.md', 'engineering/README.md',
   'engineering/archive/TS-BZS-001-conflict-resolution-meditations.md',
   '.saas/local.example.json',
+  'biozenses-api/toolkit-lock.yaml', 'tools/modelgen.ps1', 'biozenses-api/scripts/Modelgen.ps1',
+  'biozenses-api/.config/modelgen/biozenses-ef8.json', 'engineering/verification/modelgen/README.md',
+  'biozenses-api/tools/modelgen/consumer.mjs', 'biozenses-api/tools/modelgen/resolve.mjs',
+  'biozenses-api/tools/modelgen/compare.mjs', 'biozenses-api/tools/modelgen/snapshot.mjs',
+  'biozenses-api/tools/modelgen/adopt.mjs', 'biozenses-api/tools/modelgen/adopt.test.mjs',
+  'biozenses-api/.config/modelgen/adoption-baseline.json', 'biozenses-api/.config/modelgen/application-manifest.json',
+  'biozenses-api/tools/modelgen/package.json', 'biozenses-api/tools/modelgen/package-lock.json',
+  'biozenses-api/tools/modelgen/verify/Verify.csproj', 'biozenses-api/tools/modelgen/README.md',
 ];
 const fail = (message) => { throw new Error(message); };
 const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
@@ -18,6 +27,10 @@ let registry;
 let lock;
 try { registry = YAML.parse(read('workspace-registry.yaml')); lock = YAML.parse(read('framework-lock.yaml')); }
 catch (error) { fail(`Invalid workspace YAML: ${error.message}`); }
+const toolkitLock = YAML.parse(read('biozenses-api/toolkit-lock.yaml'), { uniqueKeys: true });
+if (toolkitLock.schema_version !== 1 || toolkitLock.toolkit?.id !== 'saas-toolkit' || toolkitLock.toolkit.version !== '0.1.0' || toolkitLock.toolkit.target !== 'x86_64-pc-windows-gnu' || toolkitLock.toolkit.delivery !== 'verified_local_build' || toolkitLock.toolkit.remote_release !== null) fail('Invalid local toolkit consumer lock');
+for (const key of ['artifact_sha256', 'generator_sha256']) if (!/^[0-9a-f]{64}$/.test(toolkitLock.toolkit[key])) fail(`Invalid toolkit ${key}`);
+if (toolkitLock.toolkit.executable !== `.cache/toolkit/${toolkitLock.toolkit.artifact_sha256}/saas-toolkit.exe`) fail('Unsafe toolkit cache path');
 if (registry.schema_version !== 1 || registry.product?.id !== 'biozenses') fail('Invalid Biozenses workspace identity');
 if (registry.framework?.checkout !== '.saas/framework') fail('Framework must use .saas/framework alias');
 if (registry.framework?.id !== lock.framework?.id || registry.framework?.version !== lock.framework?.version) fail('Framework registry and lock disagree');
@@ -42,6 +55,10 @@ if (!fs.lstatSync(alias).isSymbolicLink()) fail('.saas/framework must be a junct
 if (!fs.existsSync(path.join(alias, 'manifest', 'standards-manifest.yaml'))) fail('Resolved framework is missing its manifest');
 const manifest = YAML.parse(fs.readFileSync(path.join(alias, 'manifest', 'standards-manifest.yaml'), 'utf8'));
 if (manifest.framework?.id !== registry.framework.id || manifest.framework?.version !== registry.framework.version) fail('Resolved framework identity/version mismatch');
+const frameworkGit = (...args) => execFileSync('git', ['-C', alias, ...args], { encoding: 'utf8' }).trim();
+if (frameworkGit('remote', 'get-url', 'origin') !== lock.framework.remote) fail('Resolved framework remote does not match the lock');
+if (frameworkGit('rev-parse', 'HEAD') !== lock.framework.commit) fail('Resolved framework revision does not match the lock');
+if (frameworkGit('status', '--porcelain')) fail('Resolved framework has local changes; use a clean checkout of the locked revision');
 const manifestDocuments = new Map(manifest.documents.map((document) => [document.id, document]));
 for (const profile of lock.profiles) {
   const manifestProfile = manifestDocuments.get(profile.id);
@@ -56,10 +73,20 @@ for (const profileId of targetProfiles) {
   if (manifestProfile.status === 'Deprecated' || manifestProfile.status === 'Superseded') fail(`Target profile ${profileId} cannot have status ${manifestProfile.status}`);
 }
 const docs = [];
+// Disposable dependency caches and executable pilot outputs are not workspace documentation.
+const generatedDirectories = new Set([
+  'engineering/experiments/rust-model-generator/target',
+  'engineering/experiments/rust-model-generator/artifacts',
+  'engineering/experiments/rust-model-generator/verify/bin',
+  'engineering/experiments/rust-model-generator/verify/obj',
+]);
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
     const full = path.join(directory, entry.name);
-    if (entry.isDirectory()) { if (!['.git', 'node_modules', '.saas'].includes(entry.name)) walk(full); }
+    if (entry.isDirectory()) {
+      const relative = path.relative(root, full).replaceAll('\\', '/');
+      if (!['.git', 'node_modules', '.saas', '.cache'].includes(entry.name) && !generatedDirectories.has(relative)) walk(full);
+    }
     else if (entry.name.endsWith('.md')) docs.push(full);
   }
 }

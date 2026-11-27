@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "technicalSpec": "TS-BZS-005",
+  "sourceRepository": "biozenses-workspace",
+  "sourceBaseHead": "ae506fc3d462c2b2ff0488ba2929f8c212e33fec",
+  "condition": "Original consumer tooling was uncommitted; file digests identify the pre-relocation layout.",
+  "timestampUtc": "2026-10-04T22:08:05.8600666Z",
+  "archive": "original-consumer-layout.zip",
+  "archiveSha256": "fd96a06f49189a25812e0a86f9d8d45331aa66446c296e6e721dd6ef5df2f235",
+  "files": {
+    "tools/modelgen.ps1": "8ef2799077b2155f0253003e72f9e4658cdc5e11332a17a4b5953ff6e80cb595",
+    "tools/modelgen-resolve.mjs": "55a097b5a7f22fd81f14bfc75de939ee5fd0c57b3cb260051e735a05664873ba",
+    "toolkit-lock.yaml": "7f7be84d6af34f47214859d38b978a4e40adaa1767293434702839b5d3776350",
+    "engineering/tooling/modelgen/biozenses-ef8.json": "be9a3d0914282f8a9de472b3a4924c8318b6240967f619eed7c9ca55490bb53d",
+    "engineering/verification/modelgen/Verify.csproj": "45551906c97f414cf6ef14e9c71c96ba39b569ee4bb8a58d412eefc1295c2678",
+    "engineering/verification/modelgen/Program.cs": "28c2042507b467eb7f36a177c5411f03e78a913ce28bcc36d0414280bf1d353a",
+    "engineering/verification/modelgen/global.json": "0a15550b7b496f0eb8ea6e405da955cf264bf519fb0fb60dd8a7e25967bbca5d",
+    "engineering/verification/modelgen/packages.lock.json": "d8f95e6f835e3eea128cd9e895c9cee64b35b2660b966016f5b25d6835fb3ae8",
+    "engineering/verification/modelgen/compare.mjs": "194e522bd299a0df401132608122fb3f9923a1e3cf7b8c4d8a8b3e2b2b897b79",
+    "engineering/verification/modelgen/snapshot.mjs": "f072ab293721ca72a73f50aef7db65633521a8be4bef331f4f8a973e835a1663"
+  }
+}

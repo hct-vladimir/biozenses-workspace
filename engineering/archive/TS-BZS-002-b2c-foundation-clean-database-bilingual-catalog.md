@@ -3,8 +3,8 @@ id: TS-BZS-002
 type: technical-specification
 template_id: TEMPLATE-TECH-SPEC
 spec_id: TS-BZS-002
-version: 0.5.1
-status: In Delivery
+version: 0.5.2
+status: Implemented
 change_type: enabler
 owners: [BZS engineering maintainers]
 product_refs: [PE-BZS-002]
@@ -20,8 +20,12 @@ implementation_refs:
   - biozenses-api@5db60e0
   - biozenses-api@bc72044
   - biozenses-web@c6b223c
+  - biozenses-api@4dca29cc72438c387e5b26ad0650282c3ecb98d6
+  - biozenses-api@34e010e696c31fc2c8e21368d1423a41cc480158
+  - biozenses-db@fa14c8851751c70809d25ae687921c65c618ff64
+  - biozenses-web@13b56b08914b258b64a121509c2d7c2786c448b2
 created: 2026-09-13
-last_reviewed: 2026-09-16
+last_reviewed: 2026-11-27
 ---
 
 # TS-BZS-002: B2C Foundation, Clean Database, And Bilingual Catalog
@@ -54,6 +58,8 @@ Keep `net8.0`. Player, history, recommendations, payments, timers, reminders and
 | PAC-016 | Asset release gate | Filenames/publication state are prepared; final ElevenLabs work remains founder delivery |
 
 ## Current-State Evidence
+
+This section and the implementation plan retain the historical delivery snapshot. The final status and subsequent founder confirmation are recorded in Completion Evidence and the 2026-11-27 closure section below.
 
 Inspected and verified locally on 2026-09-16. Implementation is committed across the three repositories; PostgreSQL fresh-schema and scaffold execution remain pending.
 
@@ -134,6 +140,8 @@ Adapt Medhportal's proven workflow:
 - Do not use `Generated` in folders, namespaces or class names.
 
 The script takes explicit host/port/database/user and a secure password, emits no connection string, and stops when its target paths contain unrelated changes. Delete stale legacy entity files in the same API task and review `git diff`. A second unchanged scaffold run produces no diff.
+
+The application regeneration entry described in C-SYNC above is superseded for the five adopted model files by [TS-BZS-006](TS-BZS-006-modelgen-application-adoption.md): guarded offline toolkit Plan/Apply with ownership, backup and regression gates. The original EF scaffold remains a separately reviewed PostgreSQL comparison workflow. Offline generator parity alone does not satisfy PostgreSQL/scaffold evidence; the founder confirmed the remaining step-2 checks on 2026-11-27 as recorded below.
 
 ### C-AUTH And C-API
 
@@ -288,8 +296,8 @@ Walk through fresh DB -> catalog -> anonymous ES/EN -> two isolated accounts -> 
 
 | Criterion | Source state and evidence | Result |
 |---|---|---|
-| TAC-001 | `biozenses-db@516b1fb`; `scripts/Build-Schema.ps1` reproduces the committed consolidated SQL byte-for-byte and `git diff --check` passes | Partial: empty PostgreSQL apply, repeated seed and relational queries not run locally |
-| TAC-002 | `biozenses-api@bc72044`; pinned tool/workflow/templates exist and the Release solution build/tests pass | Partial: scaffold against fresh PostgreSQL and second-run no-diff check not run locally |
+| TAC-001 | `biozenses-db@516b1fb`; deterministic bootstrap evidence plus founder confirmation on 2026-11-27 that step 2 (fresh PostgreSQL, repeated seed, counts, relations and uniqueness) was verified | Confirmed by founder; runtime logs were not supplied or independently rerun during closure |
+| TAC-002 | `biozenses-api@4dca29c`; pinned EF comparison and adopted offline workflow; founder confirmation on 2026-11-27 covers the remaining step-2 PostgreSQL/model correspondence checks | Confirmed by founder; exact database/build identifiers and scaffold logs were not supplied |
 | TAC-003 | `biozenses-api@bc72044` API integration tests and `biozenses-web@c6b223c` auth/profile component tests | Pass |
 | TAC-004 | `biozenses-api@bc72044` localized catalog/content integration tests and file-storage unit tests | Pass |
 | TAC-005 | `biozenses-api@bc72044` anonymous, Free, forged-claim and static-file integration tests | Pass |
@@ -297,12 +305,18 @@ Walk through fresh DB -> catalog -> anonymous ES/EN -> two isolated accounts -> 
 
 Local verification on 2026-09-16: API 19/19 tests, web 38/38 tests, Angular production build at 545.23 kB initial output, deterministic DB bootstrap generation, repository `git diff --check`, and workspace validation. No deployment or destructive database reset was performed.
 
+## Founder Confirmation And Local Closure, 2026-11-27
+
+The founder explicitly confirmed both previously proposed steps as verified: browser account/catalog journeys and the PostgreSQL/schema/model verification step, then requested local commits and closure. This is human confirmation, not a claim that the closure agent executed those runtime checks. The [closure evidence](../verification/foundation-closure.md) identifies the accepted source state, current hashes, historical automated results and evidence limits. Historical implementation used framework 0.6.0; closure adopts immutable framework 0.7.0 Draft at `83b5e888c4204fb39015dd0c09bbf10a63e18461` without changing product scope.
+
+Player, subscription delivery, final content acceptance, runtime migration, binary distribution and deployment remain separate work. This closure does not accept the complete PE-BZS-002 epic or authorize a release.
+
 ## Archive Record
 
-- Completion date: pending PostgreSQL evidence.
-- Confirmation basis: committed implementation and local verification listed above; TAC-001 and TAC-002 remain partial.
+- Completion date: 2026-11-27.
+- Confirmation basis: source-attributed automated evidence plus explicit founder confirmation of steps 1 and 2 on 2026-11-27.
 - Original source path: `engineering/specs/TS-BZS-002-b2c-foundation-clean-database-bilingual-catalog.md`.
-- Limitations: no PostgreSQL reset/apply, live EF scaffold, deployment, or server smoke test was performed in this environment.
+- Limitations: PostgreSQL/browser results are founder-confirmed without supplied runtime logs or exact environment/build identifiers. No database operation, browser journey, deployment or server smoke test was independently performed during closure.
 
 ## Governing Sources
 

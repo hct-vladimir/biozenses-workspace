@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "technicalSpec": "TS-BZS-003",
+  "timestampUtc": "2026-10-01T16:06:46.970Z",
+  "actor": "Codex",
+  "environment": "Local Windows, America/La_Paz; offline generation and metadata inspection",
+  "sourceState": {
+    "workspace": {
+      "head": "ae506fc3d462c2b2ff0488ba2929f8c212e33fec",
+      "branch": "main",
+      "status": " M engineering/specs/README.md\n M tools/validate.mjs\n?? engineering/experiments/\n?? engineering/specs/TS-BZS-003-offline-rust-model-generator-pilot.md"
+    },
+    "biozenses-db": {
+      "head": "516b1fbb4ea5b2b0211099c228f3d4a00f5fcf65",
+      "branch": "main",
+      "status": ""
+    },
+    "biozenses-api": {
+      "head": "bc72044bfb0716b0fd32ece0453ba716134ada0e",
+      "branch": "master",
+      "status": ""
+    }
+  },
+  "generatorSha256": "78dfc4b2871a4ec4da102e29ed46db2a10ed2d5022767223158a13ee7c39662b",
+  "inputSha256": "101b60f4fceb4828e6338f68f24e0ce6376c8d53d1ff0013514ae1cdfcecd296",
+  "profileSha256": "a2ab29bf91b7a03f9c24300eb8ef85ea7e0da1c4301d421a20998f1df5aec69a",
+  "validationSources": {
+    "src/tests.rs": "4821898a3632ce75d8fde58d8164c0332cd5e1be4fb310e9e8140492e43305ed",
+    "Run-Pilot.ps1": "b9d34cb219e08a5e5e972c021072c8d30f4d7026aa8dc2e1cf4c477e4382b513",
+    "global.json": "0a15550b7b496f0eb8ea6e405da955cf264bf519fb0fb60dd8a7e25967bbca5d",
+    "verify/Verify.csproj": "8f45e969e8f974fa3a0c4b8e7ba078439d3ac88c48194e313a20a1b38b65a1cc",
+    "verify/Program.cs": "28c2042507b467eb7f36a177c5411f03e78a913ce28bcc36d0414280bf1d353a",
+    "verify/packages.lock.json": "d8f95e6f835e3eea128cd9e895c9cee64b35b2660b966016f5b25d6835fb3ae8",
+    "verify/compare.mjs": "4a682430bcba8284a7ef5187ee23c0e3c9858f4fb4bbd2915e7272eb78a98a4f",
+    "verify/snapshot.mjs": "02286d501036b3310b546ab779b411801e8fd0aabc8df0473ddd0c4095811c0b"
+  },
+  "versions": {
+    "rust": "1.90.0-x86_64-pc-windows-gnu",
+    "sqlparser": "0.61.0",
+    "sdk": "8.0.425",
+    "runtime": "8.0.31",
+    "efCore": "8.0.25",
+    "npgsqlEf": "8.0.11",
+    "namingConventions": "8.0.3",
+    "node": "24.19.0",
+    "npm": "11.17.0"
+  },
+  "claims": [
+    {
+      "criterion": "TAC-001",
+      "result": "pass",
+      "method": "Actual bootstrap inventory + relational validation",
+      "statements": 27,
+      "tables": 10,
+      "columns": 71,
+      "primaryKeys": 10,
+      "uniqueConstraints": 3,
+      "foreignKeys": 8,
+      "explicitIndexes": 9
+    },
+    {
+      "criterion": "TAC-002/003/004",
+      "result": "pass",
+      "method": "cargo test --locked --offline; 10 tests; real CLI repeat/check/unsupported JSON with no-write assertions"
+    },
+    {
+      "criterion": "TAC-005",
+      "result": "pass for current baseline",
+      "method": "Two isolated net8.0 builds, 0 warnings/errors; normalized provider model and public API equality",
+      "metadataDifferences": 0,
+      "ddlStructuralChecks": 45
+    },
+    {
+      "criterion": "TAC-006",
+      "result": "pass: gaps reported",
+      "method": "Independent IR/DDL checks and dependency type report",
+      "publicIndexNameMismatches": 4,
+      "identityTypeDifferences": 12
+    }
+  ],
+  "metadataSnapshotSha256": "2c5290dffb6acb7bebf277204c9a9f50ca356719dc154dc2437b5aaa4f60b397",
+  "candidateMetadataSha256": "2c5290dffb6acb7bebf277204c9a9f50ca356719dc154dc2437b5aaa4f60b397",
+  "limitations": [
+    "No DB connections, PostgreSQL execution, live normal scaffold, deployment, product-generated writes, commits or pushes.",
+    "No full product integration tests: existing suite opens SQLite; no database operation is authorized in this chat.",
+    "Bounded SQL/emission subset; direct versus design-time hybrid remains a future comparative decision.",
+    "Baseline parity preserves existing DDL gaps; fresh PostgreSQL/scaffold conformance is pending under TS-BZS-002.",
+    "NuGet audit service inaccessible during initial restore; locked offline harness restore disables audit, no audit claim.",
+    "No token-saving measurement; no Medic Hub modifications or agentic integration.",
+    "Experimental writer is serialized and non-atomic across files; manifest is a trusted local ownership record."
+  ]
+}

@@ -1,0 +1,953 @@
+{
+  "schemas": [
+    "identity",
+    "public"
+  ],
+  "statements": {
+    "comment_table": 7,
+    "create_index": 9,
+    "create_schema": 1,
+    "create_table": 10
+  },
+  "tables": [
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": "serial",
+          "length": null,
+          "name": "Id",
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "RoleId",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "ClaimType",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "ClaimValue",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "comment": "Claims associated with roles",
+      "foreign_keys": [
+        {
+          "columns": [
+            "RoleId"
+          ],
+          "name": "FK_AspNetRoleClaims_AspNetRoles_RoleId",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION",
+          "target": "identity.AspNetRoles",
+          "target_columns": [
+            "Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "RoleId"
+          ],
+          "name": "IX_AspNetRoleClaims_RoleId",
+          "unique": false
+        }
+      ],
+      "keys": [
+        {
+          "columns": [
+            "Id"
+          ],
+          "kind": "primary",
+          "name": "PK_AspNetRoleClaims"
+        }
+      ],
+      "name": "identity.AspNetRoleClaims"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "Id",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 256,
+          "name": "Name",
+          "nullable": true,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 256,
+          "name": "NormalizedName",
+          "nullable": true,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "ConcurrencyStamp",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "comment": "ASP.NET Identity roles table",
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            "NormalizedName"
+          ],
+          "name": "IX_AspNetRoles_NormalizedName",
+          "unique": true
+        }
+      ],
+      "keys": [
+        {
+          "columns": [
+            "Id"
+          ],
+          "kind": "primary",
+          "name": "PK_AspNetRoles"
+        }
+      ],
+      "name": "identity.AspNetRoles"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": "serial",
+          "length": null,
+          "name": "Id",
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "UserId",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "ClaimType",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "ClaimValue",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "comment": "Custom user claims",
+      "foreign_keys": [
+        {
+          "columns": [
+            "UserId"
+          ],
+          "name": "FK_AspNetUserClaims_AspNetUsers_UserId",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION",
+          "target": "identity.AspNetUsers",
+          "target_columns": [
+            "Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "UserId"
+          ],
+          "name": "IX_AspNetUserClaims_UserId",
+          "unique": false
+        }
+      ],
+      "keys": [
+        {
+          "columns": [
+            "Id"
+          ],
+          "kind": "primary",
+          "name": "PK_AspNetUserClaims"
+        }
+      ],
+      "name": "identity.AspNetUserClaims"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "LoginProvider",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "ProviderKey",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "ProviderDisplayName",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "UserId",
+          "nullable": false,
+          "type": "varchar"
+        }
+      ],
+      "comment": "External logins (Google, Facebook, etc.)",
+      "foreign_keys": [
+        {
+          "columns": [
+            "UserId"
+          ],
+          "name": "FK_AspNetUserLogins_AspNetUsers_UserId",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION",
+          "target": "identity.AspNetUsers",
+          "target_columns": [
+            "Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "UserId"
+          ],
+          "name": "IX_AspNetUserLogins_UserId",
+          "unique": false
+        }
+      ],
+      "keys": [
+        {
+          "columns": [
+            "LoginProvider",
+            "ProviderKey"
+          ],
+          "kind": "primary",
+          "name": "PK_AspNetUserLogins"
+        }
+      ],
+      "name": "identity.AspNetUserLogins"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "UserId",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "RoleId",
+          "nullable": false,
+          "type": "varchar"
+        }
+      ],
+      "comment": "Many-to-many relationship between users and roles",
+      "foreign_keys": [
+        {
+          "columns": [
+            "UserId"
+          ],
+          "name": "FK_AspNetUserRoles_AspNetUsers_UserId",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION",
+          "target": "identity.AspNetUsers",
+          "target_columns": [
+            "Id"
+          ]
+        },
+        {
+          "columns": [
+            "RoleId"
+          ],
+          "name": "FK_AspNetUserRoles_AspNetRoles_RoleId",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION",
+          "target": "identity.AspNetRoles",
+          "target_columns": [
+            "Id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "RoleId"
+          ],
+          "name": "IX_AspNetUserRoles_RoleId",
+          "unique": false
+        }
+      ],
+      "keys": [
+        {
+          "columns": [
+            "UserId",
+            "RoleId"
+          ],
+          "kind": "primary",
+          "name": "PK_AspNetUserRoles"
+        }
+      ],
+      "name": "identity.AspNetUserRoles"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "UserId",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "LoginProvider",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "Name",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "Value",
+          "nullable": true,
+          "type": "text"
+        }
+      ],
+      "comment": "Authentication tokens (password reset, 2FA, etc.)",
+      "foreign_keys": [
+        {
+          "columns": [
+            "UserId"
+          ],
+          "name": "FK_AspNetUserTokens_AspNetUsers_UserId",
+          "on_delete": "CASCADE",
+          "on_update": "NO ACTION",
+          "target": "identity.AspNetUsers",
+          "target_columns": [
+            "Id"
+          ]
+        }
+      ],
+      "indexes": [],
+      "keys": [
+        {
+          "columns": [
+            "UserId",
+            "LoginProvider",
+            "Name"
+          ],
+          "kind": "primary",
+          "name": "PK_AspNetUserTokens"
+        }
+      ],
+      "name": "identity.AspNetUserTokens"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "Id",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 256,
+          "name": "UserName",
+          "nullable": true,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 256,
+          "name": "NormalizedUserName",
+          "nullable": true,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 256,
+          "name": "Email",
+          "nullable": true,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 256,
+          "name": "NormalizedEmail",
+          "nullable": true,
+          "type": "varchar"
+        },
+        {
+          "default": false,
+          "generation": null,
+          "length": null,
+          "name": "EmailConfirmed",
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "PasswordHash",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "SecurityStamp",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "ConcurrencyStamp",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "PhoneNumber",
+          "nullable": true,
+          "type": "text"
+        },
+        {
+          "default": false,
+          "generation": null,
+          "length": null,
+          "name": "PhoneNumberConfirmed",
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "default": false,
+          "generation": null,
+          "length": null,
+          "name": "TwoFactorEnabled",
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "LockoutEnd",
+          "nullable": true,
+          "type": "timestamptz"
+        },
+        {
+          "default": false,
+          "generation": null,
+          "length": null,
+          "name": "LockoutEnabled",
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "default": 0,
+          "generation": null,
+          "length": null,
+          "name": "AccessFailedCount",
+          "nullable": false,
+          "type": "integer"
+        }
+      ],
+      "comment": "ASP.NET Identity users table",
+      "foreign_keys": [],
+      "indexes": [
+        {
+          "columns": [
+            "NormalizedUserName"
+          ],
+          "name": "IX_AspNetUsers_NormalizedUserName",
+          "unique": true
+        },
+        {
+          "columns": [
+            "NormalizedEmail"
+          ],
+          "name": "IX_AspNetUsers_NormalizedEmail",
+          "unique": false
+        },
+        {
+          "columns": [
+            "Email"
+          ],
+          "name": "IX_AspNetUsers_Email",
+          "unique": false
+        }
+      ],
+      "keys": [
+        {
+          "columns": [
+            "Id"
+          ],
+          "kind": "primary",
+          "name": "PK_AspNetUsers"
+        }
+      ],
+      "name": "identity.AspNetUsers"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": "identity_always",
+          "length": null,
+          "name": "id",
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "practice_id",
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 2,
+          "name": "locale",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 200,
+          "name": "title",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "description",
+          "nullable": false,
+          "type": "text"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 255,
+          "name": "audio_file",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 255,
+          "name": "text_file",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": false,
+          "generation": null,
+          "length": null,
+          "name": "is_published",
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "default": true,
+          "generation": null,
+          "length": null,
+          "name": "is_active",
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "created_at",
+          "nullable": false,
+          "type": "timestamptz"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "created_by",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "updated_at",
+          "nullable": true,
+          "type": "timestamptz"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "updated_by",
+          "nullable": true,
+          "type": "varchar"
+        }
+      ],
+      "comment": null,
+      "foreign_keys": [
+        {
+          "columns": [
+            "practice_id"
+          ],
+          "name": "fk_practice_contents_practice",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION",
+          "target": "public.practices",
+          "target_columns": [
+            "id"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "locale",
+            "practice_id"
+          ],
+          "name": "idx_practice_contents_locale_practice_id",
+          "unique": false
+        }
+      ],
+      "keys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "primary",
+          "name": "practice_contents_pkey"
+        },
+        {
+          "columns": [
+            "practice_id",
+            "locale"
+          ],
+          "kind": "unique",
+          "name": "uq_practice_contents_practice_id_locale"
+        }
+      ],
+      "name": "public.practice_contents"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": "identity_always",
+          "length": null,
+          "name": "id",
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 64,
+          "name": "catalog_key",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 7,
+          "name": "access_level",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "duration_seconds",
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 32,
+          "name": "situation_key",
+          "nullable": true,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "sort_order",
+          "nullable": false,
+          "type": "smallint"
+        },
+        {
+          "default": true,
+          "generation": null,
+          "length": null,
+          "name": "is_active",
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "created_at",
+          "nullable": false,
+          "type": "timestamptz"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "created_by",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "updated_at",
+          "nullable": true,
+          "type": "timestamptz"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "updated_by",
+          "nullable": true,
+          "type": "varchar"
+        }
+      ],
+      "comment": null,
+      "foreign_keys": [],
+      "indexes": [],
+      "keys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "primary",
+          "name": "practices_pkey"
+        },
+        {
+          "columns": [
+            "catalog_key"
+          ],
+          "kind": "unique",
+          "name": "uq_practices_catalog_key"
+        }
+      ],
+      "name": "public.practices"
+    },
+    {
+      "columns": [
+        {
+          "default": null,
+          "generation": "identity_always",
+          "length": null,
+          "name": "id",
+          "nullable": false,
+          "type": "integer"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "user_id",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 100,
+          "name": "display_name",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 2,
+          "name": "preferred_locale",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "preferred_duration_minutes",
+          "nullable": true,
+          "type": "smallint"
+        },
+        {
+          "default": true,
+          "generation": null,
+          "length": null,
+          "name": "is_active",
+          "nullable": false,
+          "type": "boolean"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "created_at",
+          "nullable": false,
+          "type": "timestamptz"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "created_by",
+          "nullable": false,
+          "type": "varchar"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": null,
+          "name": "updated_at",
+          "nullable": true,
+          "type": "timestamptz"
+        },
+        {
+          "default": null,
+          "generation": null,
+          "length": 450,
+          "name": "updated_by",
+          "nullable": true,
+          "type": "varchar"
+        }
+      ],
+      "comment": null,
+      "foreign_keys": [
+        {
+          "columns": [
+            "user_id"
+          ],
+          "name": "fk_user_profiles_identity_user",
+          "on_delete": "NO ACTION",
+          "on_update": "NO ACTION",
+          "target": "identity.AspNetUsers",
+          "target_columns": [
+            "Id"
+          ]
+        }
+      ],
+      "indexes": [],
+      "keys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "kind": "primary",
+          "name": "user_profiles_pkey"
+        },
+        {
+          "columns": [
+            "user_id"
+          ],
+          "kind": "unique",
+          "name": "uq_user_profiles_user_id"
+        }
+      ],
+      "name": "public.user_profiles"
+    }
+  ],
+  "version": 1
+}

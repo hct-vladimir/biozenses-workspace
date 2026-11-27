@@ -1,0 +1,15 @@
+{
+  "files": {
+    "ApplicationDbContext.cs": "6aedac09e258e4e4e8a73b356929c6d80d75c5d0f5f28f1cf233e53eb85fbc8f",
+    "Entities/Practice.cs": "57474d600fb1340227a6ee72e900c338f24b303db970b8951b42b366697962d3",
+    "Entities/PracticeContent.cs": "cacc575b23921cd9d408df078b3c6422666e512638f474005351a5785a65a7ff",
+    "Entities/UserProfile.cs": "2c91db331ace97943e1d3dc6a1b97a3749cba27f75b334f170561feaa2f28e8e",
+    "IApplicationDbContext.cs": "46eeb4079f29b9642d0319b26c280f5710c93a46107192199cf0123fba2c7658",
+    "model.json": "179be3e054bc583b76b9b3bc80ec36c627c4abc2059404503e181e6f7efa836a"
+  },
+  "generator": "bzs-model-pilot-0.1.0",
+  "generator_sha256": "78dfc4b2871a4ec4da102e29ed46db2a10ed2d5022767223158a13ee7c39662b",
+  "input_sha256": "101b60f4fceb4828e6338f68f24e0ce6376c8d53d1ff0013514ae1cdfcecd296",
+  "profile_sha256": "a2ab29bf91b7a03f9c24300eb8ef85ea7e0da1c4301d421a20998f1df5aec69a",
+  "version": 1
+}

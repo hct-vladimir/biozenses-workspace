@@ -1,0 +1,590 @@
+{
+  "version": 1,
+  "technicalSpec": "TS-BZS-006",
+  "timestampUtc": "2026-10-05T22:39:24.116Z",
+  "sourceState": {
+    "workspace": {
+      "head": "ae506fc3d462c2b2ff0488ba2929f8c212e33fec",
+      "branch": "main",
+      "status": [
+        " M README.md",
+        " M engineering/specs/README.md",
+        " M engineering/specs/TS-BZS-002-b2c-foundation-clean-database-bilingual-catalog.md",
+        " M tools/validate.mjs",
+        "?? engineering/archive/TS-BZS-003-offline-rust-model-generator-pilot.md",
+        "?? engineering/archive/TS-BZS-004-toolkit-modelgen-consumer.md",
+        "?? engineering/archive/TS-BZS-005-backend-modelgen-consumer.md",
+        "?? engineering/archive/TS-BZS-006-modelgen-application-adoption.md",
+        "?? engineering/archive/modelgen-workspace-consumer/",
+        "?? engineering/experiments/",
+        "?? engineering/tooling/",
+        "?? engineering/verification/",
+        "?? tools/modelgen.ps1"
+      ],
+      "staged": []
+    },
+    "api": {
+      "head": "bc72044bfb0716b0fd32ece0453ba716134ada0e",
+      "branch": "master",
+      "status": [
+        " M .gitattributes",
+        " M .gitignore",
+        " M AGENTS.md",
+        " M Biozenses.Application/Common/Interfaces/IApplicationDbContext.cs",
+        " M Biozenses.Domain/Entities/Practice.cs",
+        " M Biozenses.Domain/Entities/PracticeContent.cs",
+        " M Biozenses.Domain/Entities/UserProfile.cs",
+        " M Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.cs",
+        " M README.md",
+        " M docs/CODING_STANDARDS.md",
+        " M docs/STANDARDS_INDEX.md",
+        "?? .config/modelgen/",
+        "?? scripts/Modelgen.ps1",
+        "?? toolkit-lock.yaml",
+        "?? tools/"
+      ],
+      "staged": []
+    },
+    "db": {
+      "head": "516b1fbb4ea5b2b0211099c228f3d4a00f5fcf65",
+      "branch": "main",
+      "status": [],
+      "staged": []
+    },
+    "web": {
+      "head": "c6b223c2e9373b88de257cd43a186ede5c2bbaaf",
+      "branch": "main",
+      "status": [],
+      "staged": []
+    },
+    "environment": {
+      "powershell7": "7.6.5",
+      "solutionSdk": "10.0.401",
+      "node": "v24.19.0",
+      "npm": "11.17.0"
+    }
+  },
+  "sourceHashes": {
+    "api": {
+      ".gitattributes": "203875e9fb813e7aae66f8ffdfde91dabbb6c6e6d839ff1ab14f11903941e211",
+      ".gitignore": "d50eb5aa8a6fee39111e3312f9425a7dc316ac2a60a88490ad2ae1d6e51bdbbb",
+      "AGENTS.md": "c98afd0e9b1ac48458076f83f649fb6c856dd72406f4602a8b34f7b37c1bb21f",
+      "README.md": "8fb44dd6ee58e1e753faa9faa501c8223b894dd40ebad8ea048e3edc8088c67b",
+      "docs/CODING_STANDARDS.md": "107ae6ab6e06041f03f7924b35c06b70d6330f369f52f3428bf9e5669ce694d8",
+      "docs/STANDARDS_INDEX.md": "d5bba47a50b16c8f3233ac80a6b8d5aa19bb97e762a39269b12eba587d716adf",
+      "scripts/Modelgen.ps1": "d55d4541968fe9acf76f55fb04ed29db2aeaef2a81e4950e9d3efd75c4cd623e",
+      "scripts/Sync-DatabaseModel.ps1": "d69597bf56e540f2ea014a22f94cc62e37b43eae860723ca139aeacddd2c10b2",
+      "toolkit-lock.yaml": "7f7be84d6af34f47214859d38b978a4e40adaa1767293434702839b5d3776350",
+      ".config/modelgen/adoption-baseline.json": "cac6535125b31409f0c74459838ee9f81210a4a71967a746c5f89bf3d8bf1178",
+      ".config/modelgen/application-manifest.json": "433f3f9d36549212fb28ed24fe2940a10e54d996ced77d35ac6a642ba89eed86",
+      ".config/modelgen/biozenses-ef8.json": "be9a3d0914282f8a9de472b3a4924c8318b6240967f619eed7c9ca55490bb53d",
+      ".config/modelgen/README.md": "17040a284c084738d52c9cf50f8f014ece64404161f530dc459634dcd6013459",
+      "tools/modelgen/adopt.mjs": "0760c7e25c040465421a683566b006b987fe39887c71f1b5bb8e6f8e1dfa29d5",
+      "tools/modelgen/adopt.test.mjs": "9203b85df3488b56465a2adbc5d0ce4daa7d7cb40829db22085c78103106e1f1",
+      "tools/modelgen/compare.mjs": "f7180f859f106980c1b8706e79123ca893f19c507b4108f05a4838d16e04bcda",
+      "tools/modelgen/consumer.mjs": "4b3b7bd84cf1d5082b0ba491fe6d83f1a15e5489518b07ea872704ae9773817e",
+      "tools/modelgen/package-lock.json": "61a2d36c1350478eb2d7505f6aa7216ade5a81d3da2c04dcc542c690bfd38d42",
+      "tools/modelgen/package.json": "a4622c108c227261c0ec356aa7419febcc41286a80246e600904251def6a7f7d",
+      "tools/modelgen/README.md": "9b9615e7b105925d1e85aded925daaa4a89d82705ef9d47311c1665aa147b824",
+      "tools/modelgen/resolve.mjs": "77710462f3396619f5b6b013acf66e3698ea7d4a176c24b3a0704d43b99b6290",
+      "tools/modelgen/snapshot.mjs": "6b2989ea4cd817ff59eeeda5871ec53a587a865dd9d756fb011e6acb9c32f51e",
+      "tools/modelgen/verify/global.json": "0a15550b7b496f0eb8ea6e405da955cf264bf519fb0fb60dd8a7e25967bbca5d",
+      "tools/modelgen/verify/packages.lock.json": "d8f95e6f835e3eea128cd9e895c9cee64b35b2660b966016f5b25d6835fb3ae8",
+      "tools/modelgen/verify/Program.cs": "28c2042507b467eb7f36a177c5411f03e78a913ce28bcc36d0414280bf1d353a",
+      "tools/modelgen/verify/Verify.csproj": "c8af807095ba35f93daaa69ca1b6741a130d19b1486a25bfd3b1a1eaff0ac691"
+    },
+    "workspace": {
+      "README.md": "f45ada2c32252596def83903a3ac633da640d7c86f95dcc6e6f92731ea282436",
+      "tools/modelgen.ps1": "98b50c3e907bb245f7400cf18f6e2832b92c45c1019c8902a425453c524c8073",
+      "tools/validate.mjs": "ea226dddf3cb130a0704ff647696f12add40eeb15b741fea899e0f91e8b5c0e2",
+      "engineering/specs/README.md": "dd80c69e0e6ff8e4e4e2053e51b6134050fa7a4abbf65afdfe3878633b3ee41d",
+      "engineering/specs/TS-BZS-002-b2c-foundation-clean-database-bilingual-catalog.md": "4ae8451951859d6a099aa7c0f5e247e1d7091833322ffd4d5cf59303d1c7795d",
+      "engineering/archive/TS-BZS-006-modelgen-application-adoption.md": "3081719ee96b3962966fb08a42a80bf8be0dfb84ec6211a073a2087feeae374a",
+      "engineering/verification/modelgen/README.md": "96da05c1981a4d175117733adf84ad55ca3bde5deb2415f7fde04690edf07027",
+      "engineering/verification/modelgen/manual-application-validation.md": "da15e0c8d7ea0990209064a8fbdb3d39b2b32cd8e0015f94b6d6c017bf8b26f1",
+      "engineering/tooling/modelgen/README.md": "63a01f4363336cf4adf2c800f79f015d4ef339b092a76d2952b583d72e9abf17"
+    }
+  },
+  "applicationFiles": {
+    "Biozenses.Domain/Shared/ResultT.cs": "7d5c1c68a3054fc6ed566f5dde332a03f560973b46e5423c29e21fa3f6d7a6e9",
+    "Biozenses.Domain/Shared/Result.cs": "378b72d1a096037d37c5e989a47c6a5e504b8725cab75f8c72435fb5e4360559",
+    "Biozenses.Domain/Shared/ErrorType.cs": "d632d9e516daff4a2aa660daffc22f004e7977fb1f336677501404a044f7a810",
+    "Biozenses.Domain/Shared/Error.cs": "922f0125c7eb5f905079344916ae7976595660714a0ebf0f6e8833cd73a2464b",
+    "Biozenses.Domain/Entities/UserProfile.cs": "6a81f114fe7bace4fa9a9b37bb7eacf50ae5174b24800306e425c6cf1e54b5bd",
+    "Biozenses.Domain/Entities/PracticeContent.cs": "2c21fec31ec88139d0ab6e72e48d664a47f5d6bc45e1958003c51b7c3efb5ca7",
+    "Biozenses.Domain/Entities/Practice.cs": "48c47aeccc96f9d02a722c883ae9626a84e238e6eb9a4aedf604e4665e4ff05b",
+    "Biozenses.Domain/Constants/PracticeAccessLevels.cs": "e2b62bb3fc9e7c9b03c1bf69650e70a17bb42fd04ad716426f5257b1e60288db",
+    "Biozenses.Domain/Common/BaseEntity.cs": "b4747f5024d8ac36b1920bb93885127450629b2829b6b5db6e4b12d3a4797ccb",
+    "Biozenses.Domain/Common/BaseAuditEntity.cs": "ece6f2cbeed7ee884a5e010b266ee015e0086a9217cccdfdbdf8b721521f2aa9",
+    "Biozenses.Domain/Biozenses.Domain.csproj": "e151f959964eb450a5b86b72765e3f9c505645fa9516eae485743d2b43911c8e",
+    "Biozenses.Test/Biozenses.Test.csproj": "396316ae2a2e6ca52d544a3dc8264d97695186c01f6f017d6208c245ce684393",
+    "Biozenses.Test/Unit/Infrastructure/PracticeContentStorageTests.cs": "12b1f0f8f66451ad37998db11b6a186c88cf31ce211f26945804bcdb5e818bcb",
+    "Biozenses.Test/Unit/Features/Practices/PracticeQueryValidatorTests.cs": "41c05604fbcbbc028c11cab477c86b7bcfbaa56deeb5621406fff5c97cd5d476",
+    "Biozenses.Test/Integration/ThrowOnProfileSaveChangesInterceptor.cs": "880d06b89925c81b2c9b43bdb21a25a0ae2e6410b223a79f349b337cb79b592e",
+    "Biozenses.Test/Integration/IntegrationApiFactory.cs": "fcc689fb9e18d0b52be80b359a62bc70f75b40bfa3857bf0a727635cff5cfe2e",
+    "Biozenses.Test/Integration/ApiIntegrationTests.cs": "9b8b9b91b70a8b2a8c24072e0875c905f9bb4d3ea8ab0de68ae5ab153bb27be2",
+    "Biozenses.Application/Biozenses.Application.csproj": "8cd3f9876b44c95e9d73e2c84a253b72db32c50fc70665092dda602195825d1d",
+    "Biozenses.Application/Features/Session/SessionErrors.cs": "e2dc849203db8a7f63e7a1548cff0339462b2cf730650dec20f605781260d576",
+    "Biozenses.Application/Features/Auth/Shared/AuthSessionResponse.cs": "be3f9d838c9e1c198b33f06f8498290a00a267d65dbede60bb8ee54669348393",
+    "Biozenses.Api/Program.cs": "24d543e852e403324397fc9b53fee2381193f50346dd27803770a3ed28d7705c",
+    "Biozenses.Application/Features/Session/Queries/GetSession/GetSessionQuery.cs": "3b7539f79af303c68fff34c5c059f7a9ad7bb057ef8147b8448f3f67390d292a",
+    "Biozenses.Infrastructure/Services/PracticeContentStorage.cs": "693ae4888e8727eb485169612867cdada433258c242eb92a330801221257a71a",
+    "Biozenses.Infrastructure/Services/JwtService.cs": "5f7c404c5420669e84608af2002e8fef338099b17eeb2c541552fc0165550556",
+    "Biozenses.Infrastructure/Services/CurrentUserService.cs": "400b51840093adfa40b8eb5fc2a1c0f9fef7325d05ef1a7cfb8d129f3b2af5d9",
+    "Biozenses.Application/Common/Validation/CatalogKeyValidation.cs": "2448c119db1ceecf2afc37f7b74cd9f47d8207e9079bee7e41462812f3aa2ca2",
+    "Biozenses.Application/Features/Auth/AuthErrors.cs": "843f3c0ebe18803a9fdf7ca9da700093ec761eba2f071e7dd5cb58ce9b2a93bb",
+    "Biozenses.Application/Features/Profile/ProfileErrors.cs": "b8fca993acd148138dfa01d1969e210605b30ccaf2cf3de081ff3db0e5aa545b",
+    "Biozenses.Api/Middleware/GlobalExceptionHandler.cs": "420875edc8991c133934f3476b4292b5176280027a67fda087a0f16b41dcc29d",
+    "Biozenses.Application/Features/Practices/PracticesErrors.cs": "d7d782deedbe4ea50932787431112bc64f0f51746a20a1da8f69bc28895908a2",
+    "Biozenses.Application/Common/Messaging/IAppQuery.cs": "5404d9ed518ce52a0a6e2798bcef810f538c6dcb43dbed267c82d2976938ca9e",
+    "Biozenses.Application/Common/Messaging/IAppCommand.cs": "8281501781dee42bff33b128c41c92feaa382005d4b9e3652227805aed324a12",
+    "Biozenses.Api/Controllers/SessionController.cs": "bef5ac0d800512d9c3d38c81e2184518c85cb370333adfab1620a48f268f016f",
+    "Biozenses.Api/Controllers/ProfileController.cs": "a030c0ea69dc10c79b93e29ae52535a6edacfece3c19a77c795125943b30fdb2",
+    "Biozenses.Api/Controllers/PracticesController.cs": "4e54776efe3e1ead353e4d33e170483f6516be6d04c7a2349f2313036466d021",
+    "Biozenses.Api/Controllers/BaseApiController.cs": "ef86934c887f8ec7607e9d5cfbf441c75d424da457100aef5e7822495fdc5b66",
+    "Biozenses.Api/Controllers/AuthController.cs": "93402fd371f36bf1a956a3b9b2957c8ed2e06a51fed7d72550b1fde9197324c7",
+    "Biozenses.Api/Biozenses.Api.csproj": "da7ac5e3d8117701a1cf8f87596bc91f63616de86f9529a09b412f6765bc12f3",
+    "Biozenses.Infrastructure/Biozenses.Infrastructure.csproj": "2c378ecea89a64403c3c907da6cd0d1ba43f59b88742d255819fed5bed47d7e2",
+    "Biozenses.Infrastructure/DependencyInjection.cs": "d47e67814c0321d742cf20da308f82686a3f58a8709ac7bdd9c651c261203828",
+    "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.Identity.cs": "b86ff4f90d454966195a69fe6dc386b2d39e02bb9dabf11246cee76cfe8360ed",
+    "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.cs": "2b046687cfa00ab79a7ab60f89d0232a524917a095bc9d1a37d2a35d32e59a5d",
+    "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.Auditing.cs": "716f33f2a17d26d325a1a81a236bd3a4e9935a275d380721fb7523f9cac97738",
+    "Biozenses.Application/Features/Profile/Commands/UpdatePreferences/UpdatePreferencesCommandValidator.cs": "766f08007705e52947162cebd2441b92e14896adf194d35bfc27f28e017165d2",
+    "Biozenses.Application/Features/Profile/Commands/UpdatePreferences/UpdatePreferencesCommand.cs": "ecd6b9fce64bea289c17d137ccfaa55c6cd082b6c3add1b5d3d7889dbf2b6471",
+    "Biozenses.Infrastructure/Configuration/FileStorageOptions.cs": "d3f9c1cfe00acc4a28ec3ec63e27d67a1d51ff6c2f7d786c03a77eb23bb0d760",
+    "Biozenses.Application/Features/Auth/Commands/Register/RegisterCommandValidator.cs": "89c8cfd1fafcc8f2a7da03f26a2757d85441a15ca69b6847a2aced874f347eaa",
+    "Biozenses.Application/Features/Auth/Commands/Register/RegisterCommand.cs": "dbe27bfc2e2d024609831661d68560747eacf30d989324c247622bdf43bea60a",
+    "Biozenses.Application/Features/Auth/Commands/Login/LoginCommandValidator.cs": "f20d234f467c507974498dd14a49939a8f61b28f04a504c82700b8884a93fb52",
+    "Biozenses.Application/Features/Auth/Commands/Login/LoginCommand.cs": "ee91b70fd6d7abf750e83bd00e3f74af2a4f0f7611c56a53b3ba1da7f7a0f661",
+    "Biozenses.Infrastructure/Identity/IdentityService.cs": "dd4b66b8a9714e28fc86064eb9f01c81ca91fbce73a6c69586f56e6053f6fcf3",
+    "Biozenses.Infrastructure/Identity/ApplicationUser.cs": "1e13126fa98a1ce650bdf7dd24844df447b8bcedc141f2ce812a03905fc068a8",
+    "Biozenses.Application/Features/Practices/Shared/PracticeResponses.cs": "9f64971e91d8bd9dbb8e1357f16547ac5134821818b77e4187d6686f8e5767bf",
+    "Biozenses.Application/Features/Practices/Shared/PracticeMetadataProjection.cs": "87421b6b012aff1ee9a112f272c0c4f6b4424f7d337727ab789063ec3af96511",
+    "Biozenses.Application/Common/Exceptions/NotFoundException.cs": "4623cce61ed0a9efdce765aed62000a4b8fd35d2168adff84f04b551a1d349b9",
+    "Biozenses.Application/Common/Interfaces/IPracticeContentStorage.cs": "b5afb1d2eba963a6ea4e0a189cdbde924f8ec56162c548ef8244d394a57e9de4",
+    "Biozenses.Application/Common/Interfaces/IJwtService.cs": "90fb065de27b56a9749817b621cb98393d69b2b3728f8f04f5660becb5bc6b92",
+    "Biozenses.Application/Common/Interfaces/IIdentityService.cs": "70f1e8841d07ead85acedec7e224a098386954a6f436edcaf589a13f44224367",
+    "Biozenses.Application/Common/Interfaces/ICurrentUserService.cs": "7f006e36ec44533d6e23d4d1a7335ecf27c88e783ffc13c39296524bb993e559",
+    "Biozenses.Application/Common/Interfaces/IApplicationDbContext.cs": "889fcb53a3e770c1778940ce408570ecebc9392527de732f224b6d5be98b4434",
+    "Biozenses.Application/Common/Behaviors/ValidationBehavior.cs": "07de87a2d3755d3248aa1c617d2b96309d1d01b4855cde2c7245230068c493bf",
+    "Biozenses.Application/Features/Practices/Queries/GetPractice/GetPracticeQueryValidator.cs": "ccb9b31456f8d9f124764ad37b049961e1feff8aa64b86371a6a3cf5765b5ea4",
+    "Biozenses.Application/Features/Practices/Queries/GetPractice/GetPracticeQuery.cs": "0c9c414b4e618cce3af044959e5ea1b6d2fb5f12d1a92bd884f480fa0d5d7d72",
+    "Biozenses.Application/Features/Practices/Queries/GetPracticeContent/GetPracticeContentQueryValidator.cs": "e4abbd92a9c731efcf6f3f75980bfb86a1719ed4e0993cfc6550c7eb3591d82b",
+    "Biozenses.Application/Features/Practices/Queries/GetPracticeContent/GetPracticeContentQuery.cs": "0973801d1635a2a20fd29e8fd9e62be512d8bf7bc371b57346e8a0542f9bf5ae",
+    "Biozenses.Application/Features/Practices/Queries/GetPractices/GetPracticesQueryValidator.cs": "8714678518b6bc23d709050de0b14af0848dcaec0285adc3ba4087f8e030ebc9",
+    "Biozenses.Application/Features/Practices/Queries/GetPractices/GetPracticesQuery.cs": "26251100fff882d4263a73e0a8dc4776f7767eaf36db35366f966b93bad31853"
+  },
+  "originalApplicationFiles": {
+    "Biozenses.Domain/Shared/ResultT.cs": "7d5c1c68a3054fc6ed566f5dde332a03f560973b46e5423c29e21fa3f6d7a6e9",
+    "Biozenses.Domain/Shared/Result.cs": "378b72d1a096037d37c5e989a47c6a5e504b8725cab75f8c72435fb5e4360559",
+    "Biozenses.Domain/Shared/ErrorType.cs": "d632d9e516daff4a2aa660daffc22f004e7977fb1f336677501404a044f7a810",
+    "Biozenses.Domain/Shared/Error.cs": "922f0125c7eb5f905079344916ae7976595660714a0ebf0f6e8833cd73a2464b",
+    "Biozenses.Domain/Entities/UserProfile.cs": "bfa0ee10329848f3b089754f65e5e1d906e7926c9a00cedf4e0f7f0b99803c8b",
+    "Biozenses.Domain/Entities/PracticeContent.cs": "54d9291b2b3b50b601b31a01c1e0d9eb9eab7ae9ed85e8dcd3d5ccc0e625425a",
+    "Biozenses.Domain/Entities/Practice.cs": "cad748b40f203e639a7d47dbfab0a3d952e0c57be5b279171d75361f02b02618",
+    "Biozenses.Domain/Constants/PracticeAccessLevels.cs": "e2b62bb3fc9e7c9b03c1bf69650e70a17bb42fd04ad716426f5257b1e60288db",
+    "Biozenses.Domain/Common/BaseEntity.cs": "b4747f5024d8ac36b1920bb93885127450629b2829b6b5db6e4b12d3a4797ccb",
+    "Biozenses.Domain/Common/BaseAuditEntity.cs": "ece6f2cbeed7ee884a5e010b266ee015e0086a9217cccdfdbdf8b721521f2aa9",
+    "Biozenses.Domain/Biozenses.Domain.csproj": "e151f959964eb450a5b86b72765e3f9c505645fa9516eae485743d2b43911c8e",
+    "Biozenses.Test/Biozenses.Test.csproj": "396316ae2a2e6ca52d544a3dc8264d97695186c01f6f017d6208c245ce684393",
+    "Biozenses.Test/Unit/Infrastructure/PracticeContentStorageTests.cs": "12b1f0f8f66451ad37998db11b6a186c88cf31ce211f26945804bcdb5e818bcb",
+    "Biozenses.Test/Unit/Features/Practices/PracticeQueryValidatorTests.cs": "41c05604fbcbbc028c11cab477c86b7bcfbaa56deeb5621406fff5c97cd5d476",
+    "Biozenses.Test/Integration/ThrowOnProfileSaveChangesInterceptor.cs": "880d06b89925c81b2c9b43bdb21a25a0ae2e6410b223a79f349b337cb79b592e",
+    "Biozenses.Test/Integration/IntegrationApiFactory.cs": "fcc689fb9e18d0b52be80b359a62bc70f75b40bfa3857bf0a727635cff5cfe2e",
+    "Biozenses.Test/Integration/ApiIntegrationTests.cs": "9b8b9b91b70a8b2a8c24072e0875c905f9bb4d3ea8ab0de68ae5ab153bb27be2",
+    "Biozenses.Application/Biozenses.Application.csproj": "8cd3f9876b44c95e9d73e2c84a253b72db32c50fc70665092dda602195825d1d",
+    "Biozenses.Application/Features/Session/SessionErrors.cs": "e2dc849203db8a7f63e7a1548cff0339462b2cf730650dec20f605781260d576",
+    "Biozenses.Application/Features/Auth/Shared/AuthSessionResponse.cs": "be3f9d838c9e1c198b33f06f8498290a00a267d65dbede60bb8ee54669348393",
+    "Biozenses.Api/Program.cs": "24d543e852e403324397fc9b53fee2381193f50346dd27803770a3ed28d7705c",
+    "Biozenses.Application/Features/Session/Queries/GetSession/GetSessionQuery.cs": "3b7539f79af303c68fff34c5c059f7a9ad7bb057ef8147b8448f3f67390d292a",
+    "Biozenses.Infrastructure/Services/PracticeContentStorage.cs": "693ae4888e8727eb485169612867cdada433258c242eb92a330801221257a71a",
+    "Biozenses.Infrastructure/Services/JwtService.cs": "5f7c404c5420669e84608af2002e8fef338099b17eeb2c541552fc0165550556",
+    "Biozenses.Infrastructure/Services/CurrentUserService.cs": "400b51840093adfa40b8eb5fc2a1c0f9fef7325d05ef1a7cfb8d129f3b2af5d9",
+    "Biozenses.Application/Common/Validation/CatalogKeyValidation.cs": "2448c119db1ceecf2afc37f7b74cd9f47d8207e9079bee7e41462812f3aa2ca2",
+    "Biozenses.Application/Features/Auth/AuthErrors.cs": "843f3c0ebe18803a9fdf7ca9da700093ec761eba2f071e7dd5cb58ce9b2a93bb",
+    "Biozenses.Application/Features/Profile/ProfileErrors.cs": "b8fca993acd148138dfa01d1969e210605b30ccaf2cf3de081ff3db0e5aa545b",
+    "Biozenses.Api/Middleware/GlobalExceptionHandler.cs": "420875edc8991c133934f3476b4292b5176280027a67fda087a0f16b41dcc29d",
+    "Biozenses.Application/Features/Practices/PracticesErrors.cs": "d7d782deedbe4ea50932787431112bc64f0f51746a20a1da8f69bc28895908a2",
+    "Biozenses.Application/Common/Messaging/IAppQuery.cs": "5404d9ed518ce52a0a6e2798bcef810f538c6dcb43dbed267c82d2976938ca9e",
+    "Biozenses.Application/Common/Messaging/IAppCommand.cs": "8281501781dee42bff33b128c41c92feaa382005d4b9e3652227805aed324a12",
+    "Biozenses.Api/Controllers/SessionController.cs": "bef5ac0d800512d9c3d38c81e2184518c85cb370333adfab1620a48f268f016f",
+    "Biozenses.Api/Controllers/ProfileController.cs": "a030c0ea69dc10c79b93e29ae52535a6edacfece3c19a77c795125943b30fdb2",
+    "Biozenses.Api/Controllers/PracticesController.cs": "4e54776efe3e1ead353e4d33e170483f6516be6d04c7a2349f2313036466d021",
+    "Biozenses.Api/Controllers/BaseApiController.cs": "ef86934c887f8ec7607e9d5cfbf441c75d424da457100aef5e7822495fdc5b66",
+    "Biozenses.Api/Controllers/AuthController.cs": "93402fd371f36bf1a956a3b9b2957c8ed2e06a51fed7d72550b1fde9197324c7",
+    "Biozenses.Api/Biozenses.Api.csproj": "da7ac5e3d8117701a1cf8f87596bc91f63616de86f9529a09b412f6765bc12f3",
+    "Biozenses.Infrastructure/Biozenses.Infrastructure.csproj": "2c378ecea89a64403c3c907da6cd0d1ba43f59b88742d255819fed5bed47d7e2",
+    "Biozenses.Infrastructure/DependencyInjection.cs": "d47e67814c0321d742cf20da308f82686a3f58a8709ac7bdd9c651c261203828",
+    "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.Identity.cs": "b86ff4f90d454966195a69fe6dc386b2d39e02bb9dabf11246cee76cfe8360ed",
+    "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.cs": "b2898a4654d4af5131918d3890de14907264858969160f1d0c27838819ca8fae",
+    "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.Auditing.cs": "716f33f2a17d26d325a1a81a236bd3a4e9935a275d380721fb7523f9cac97738",
+    "Biozenses.Application/Features/Profile/Commands/UpdatePreferences/UpdatePreferencesCommandValidator.cs": "766f08007705e52947162cebd2441b92e14896adf194d35bfc27f28e017165d2",
+    "Biozenses.Application/Features/Profile/Commands/UpdatePreferences/UpdatePreferencesCommand.cs": "ecd6b9fce64bea289c17d137ccfaa55c6cd082b6c3add1b5d3d7889dbf2b6471",
+    "Biozenses.Infrastructure/Configuration/FileStorageOptions.cs": "d3f9c1cfe00acc4a28ec3ec63e27d67a1d51ff6c2f7d786c03a77eb23bb0d760",
+    "Biozenses.Application/Features/Auth/Commands/Register/RegisterCommandValidator.cs": "89c8cfd1fafcc8f2a7da03f26a2757d85441a15ca69b6847a2aced874f347eaa",
+    "Biozenses.Application/Features/Auth/Commands/Register/RegisterCommand.cs": "dbe27bfc2e2d024609831661d68560747eacf30d989324c247622bdf43bea60a",
+    "Biozenses.Application/Features/Auth/Commands/Login/LoginCommandValidator.cs": "f20d234f467c507974498dd14a49939a8f61b28f04a504c82700b8884a93fb52",
+    "Biozenses.Application/Features/Auth/Commands/Login/LoginCommand.cs": "ee91b70fd6d7abf750e83bd00e3f74af2a4f0f7611c56a53b3ba1da7f7a0f661",
+    "Biozenses.Infrastructure/Identity/IdentityService.cs": "dd4b66b8a9714e28fc86064eb9f01c81ca91fbce73a6c69586f56e6053f6fcf3",
+    "Biozenses.Infrastructure/Identity/ApplicationUser.cs": "1e13126fa98a1ce650bdf7dd24844df447b8bcedc141f2ce812a03905fc068a8",
+    "Biozenses.Application/Features/Practices/Shared/PracticeResponses.cs": "9f64971e91d8bd9dbb8e1357f16547ac5134821818b77e4187d6686f8e5767bf",
+    "Biozenses.Application/Features/Practices/Shared/PracticeMetadataProjection.cs": "87421b6b012aff1ee9a112f272c0c4f6b4424f7d337727ab789063ec3af96511",
+    "Biozenses.Application/Common/Exceptions/NotFoundException.cs": "4623cce61ed0a9efdce765aed62000a4b8fd35d2168adff84f04b551a1d349b9",
+    "Biozenses.Application/Common/Interfaces/IPracticeContentStorage.cs": "b5afb1d2eba963a6ea4e0a189cdbde924f8ec56162c548ef8244d394a57e9de4",
+    "Biozenses.Application/Common/Interfaces/IJwtService.cs": "90fb065de27b56a9749817b621cb98393d69b2b3728f8f04f5660becb5bc6b92",
+    "Biozenses.Application/Common/Interfaces/IIdentityService.cs": "70f1e8841d07ead85acedec7e224a098386954a6f436edcaf589a13f44224367",
+    "Biozenses.Application/Common/Interfaces/ICurrentUserService.cs": "7f006e36ec44533d6e23d4d1a7335ecf27c88e783ffc13c39296524bb993e559",
+    "Biozenses.Application/Common/Interfaces/IApplicationDbContext.cs": "8f67c1162b34423a755e7156f4cf212a66d74f9cf487907560b11149b186d62d",
+    "Biozenses.Application/Common/Behaviors/ValidationBehavior.cs": "07de87a2d3755d3248aa1c617d2b96309d1d01b4855cde2c7245230068c493bf",
+    "Biozenses.Application/Features/Practices/Queries/GetPractice/GetPracticeQueryValidator.cs": "ccb9b31456f8d9f124764ad37b049961e1feff8aa64b86371a6a3cf5765b5ea4",
+    "Biozenses.Application/Features/Practices/Queries/GetPractice/GetPracticeQuery.cs": "0c9c414b4e618cce3af044959e5ea1b6d2fb5f12d1a92bd884f480fa0d5d7d72",
+    "Biozenses.Application/Features/Practices/Queries/GetPracticeContent/GetPracticeContentQueryValidator.cs": "e4abbd92a9c731efcf6f3f75980bfb86a1719ed4e0993cfc6550c7eb3591d82b",
+    "Biozenses.Application/Features/Practices/Queries/GetPracticeContent/GetPracticeContentQuery.cs": "0973801d1635a2a20fd29e8fd9e62be512d8bf7bc371b57346e8a0542f9bf5ae",
+    "Biozenses.Application/Features/Practices/Queries/GetPractices/GetPracticesQueryValidator.cs": "8714678518b6bc23d709050de0b14af0848dcaec0285adc3ba4087f8e030ebc9",
+    "Biozenses.Application/Features/Practices/Queries/GetPractices/GetPracticesQuery.cs": "26251100fff882d4263a73e0a8dc4776f7767eaf36db35366f966b93bad31853"
+  },
+  "adoptedFiles": [
+    "Biozenses.Application/Common/Interfaces/IApplicationDbContext.cs",
+    "Biozenses.Domain/Entities/Practice.cs",
+    "Biozenses.Domain/Entities/PracticeContent.cs",
+    "Biozenses.Domain/Entities/UserProfile.cs",
+    "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.cs"
+  ],
+  "unchangedApplicationFiles": 62,
+  "toolkit": {
+    "artifactSha256": "076b4f27dfd8e84588a23396356309b139a52167c20710d277136504aba27afe",
+    "generatorSha256": "39bfb01305be026b51dc29bcbce1db879a6afe10382cf19d9cb6d0ef62555a41",
+    "inputSha256": "101b60f4fceb4828e6338f68f24e0ce6376c8d53d1ff0013514ae1cdfcecd296",
+    "profileSha256": "be9a3d0914282f8a9de472b3a4924c8318b6240967f619eed7c9ca55490bb53d"
+  },
+  "recovery": {
+    "version": 1,
+    "spec": "TS-BZS-006",
+    "id": "4d40ec2a-0ccd-4c67-af75-866ab04056b1",
+    "timestamp": "2026-10-05T22:32:12.677Z",
+    "status": "validated",
+    "plan": {
+      "version": 1,
+      "spec": "TS-BZS-006",
+      "manifestSha256": "b5c8bc1ed07964fe138a8070e9c97e2ec4b8080ee7b54f46e7e92558040433c7",
+      "ownerSha256": null,
+      "baselineSha256": "cac6535125b31409f0c74459838ee9f81210a4a71967a746c5f89bf3d8bf1178",
+      "generator_version": "0.1.0",
+      "generator_sha256": "39bfb01305be026b51dc29bcbce1db879a6afe10382cf19d9cb6d0ef62555a41",
+      "artifact_sha256": "076b4f27dfd8e84588a23396356309b139a52167c20710d277136504aba27afe",
+      "input_sha256": "101b60f4fceb4828e6338f68f24e0ce6376c8d53d1ff0013514ae1cdfcecd296",
+      "profile_sha256": "be9a3d0914282f8a9de472b3a4924c8318b6240967f619eed7c9ca55490bb53d",
+      "targets": [
+        {
+          "source": "Entities/Practice.cs",
+          "target": "Biozenses.Domain/Entities/Practice.cs",
+          "before": "cad748b40f203e639a7d47dbfab0a3d952e0c57be5b279171d75361f02b02618",
+          "after": "48c47aeccc96f9d02a722c883ae9626a84e238e6eb9a4aedf604e4665e4ff05b",
+          "changed": true
+        },
+        {
+          "source": "Entities/PracticeContent.cs",
+          "target": "Biozenses.Domain/Entities/PracticeContent.cs",
+          "before": "54d9291b2b3b50b601b31a01c1e0d9eb9eab7ae9ed85e8dcd3d5ccc0e625425a",
+          "after": "2c21fec31ec88139d0ab6e72e48d664a47f5d6bc45e1958003c51b7c3efb5ca7",
+          "changed": true
+        },
+        {
+          "source": "Entities/UserProfile.cs",
+          "target": "Biozenses.Domain/Entities/UserProfile.cs",
+          "before": "bfa0ee10329848f3b089754f65e5e1d906e7926c9a00cedf4e0f7f0b99803c8b",
+          "after": "6a81f114fe7bace4fa9a9b37bb7eacf50ae5174b24800306e425c6cf1e54b5bd",
+          "changed": true
+        },
+        {
+          "source": "ApplicationDbContext.cs",
+          "target": "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.cs",
+          "before": "b2898a4654d4af5131918d3890de14907264858969160f1d0c27838819ca8fae",
+          "after": "2b046687cfa00ab79a7ab60f89d0232a524917a095bc9d1a37d2a35d32e59a5d",
+          "changed": true
+        },
+        {
+          "source": "IApplicationDbContext.cs",
+          "target": "Biozenses.Application/Common/Interfaces/IApplicationDbContext.cs",
+          "before": "8f67c1162b34423a755e7156f4cf212a66d74f9cf487907560b11149b186d62d",
+          "after": "889fcb53a3e770c1778940ce408570ecebc9392527de732f224b6d5be98b4434",
+          "changed": true
+        }
+      ]
+    },
+    "targets": [
+      {
+        "source": "Entities/Practice.cs",
+        "target": "Biozenses.Domain/Entities/Practice.cs",
+        "before": "cad748b40f203e639a7d47dbfab0a3d952e0c57be5b279171d75361f02b02618",
+        "after": "48c47aeccc96f9d02a722c883ae9626a84e238e6eb9a4aedf604e4665e4ff05b",
+        "changed": true
+      },
+      {
+        "source": "Entities/PracticeContent.cs",
+        "target": "Biozenses.Domain/Entities/PracticeContent.cs",
+        "before": "54d9291b2b3b50b601b31a01c1e0d9eb9eab7ae9ed85e8dcd3d5ccc0e625425a",
+        "after": "2c21fec31ec88139d0ab6e72e48d664a47f5d6bc45e1958003c51b7c3efb5ca7",
+        "changed": true
+      },
+      {
+        "source": "Entities/UserProfile.cs",
+        "target": "Biozenses.Domain/Entities/UserProfile.cs",
+        "before": "bfa0ee10329848f3b089754f65e5e1d906e7926c9a00cedf4e0f7f0b99803c8b",
+        "after": "6a81f114fe7bace4fa9a9b37bb7eacf50ae5174b24800306e425c6cf1e54b5bd",
+        "changed": true
+      },
+      {
+        "source": "ApplicationDbContext.cs",
+        "target": "Biozenses.Infrastructure/Persistence/Contexts/ApplicationDbContext.cs",
+        "before": "b2898a4654d4af5131918d3890de14907264858969160f1d0c27838819ca8fae",
+        "after": "2b046687cfa00ab79a7ab60f89d0232a524917a095bc9d1a37d2a35d32e59a5d",
+        "changed": true
+      },
+      {
+        "source": "IApplicationDbContext.cs",
+        "target": "Biozenses.Application/Common/Interfaces/IApplicationDbContext.cs",
+        "before": "8f67c1162b34423a755e7156f4cf212a66d74f9cf487907560b11149b186d62d",
+        "after": "889fcb53a3e770c1778940ce408570ecebc9392527de732f224b6d5be98b4434",
+        "changed": true
+      }
+    ],
+    "ownerBeforeSha256": null,
+    "ownerAfterSha256": "433f3f9d36549212fb28ed24fe2940a10e54d996ced77d35ac6a642ba89eed86"
+  },
+  "tests": {
+    "before": {
+      "counts": {
+        "total": 19,
+        "executed": 19,
+        "passed": 19,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "testNames": [
+        "Biozenses.Test.Integration.ApiIntegrationTests.Catalog_is_localized_and_reports_real_content_availability",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Free_content_is_available_and_unavailable_content_returns_not_found",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Invalid_or_expired_tokens_are_rejected",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Login_and_session_restore_the_registered_profile",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Premium_content_requires_an_authenticated_entitlement_and_ignores_client_claims",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Register_creates_identity_and_profile_atomically",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Register_rolls_back_identity_when_profile_persistence_fails",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Static_content_serves_only_the_public_root",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Updating_preferences_preserves_the_identity_email_and_isolates_users",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPracticeContent_rejects_a_catalog_key_with_path_traversal",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_accepts_a_supported_locale_and_kebab_case_catalog_key(catalogKey: &quot;intro-01&quot;, locale: &quot;es&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_accepts_a_supported_locale_and_kebab_case_catalog_key(catalogKey: &quot;situation-before-meeting&quot;, locale: &quot;en&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_rejects_an_invalid_catalog_key_or_locale(catalogKey: &quot;Intro-01&quot;, locale: &quot;es&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_rejects_an_invalid_catalog_key_or_locale(catalogKey: &quot;intro-01&quot;, locale: &quot;pt&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_rejects_an_invalid_catalog_key_or_locale(catalogKey: &quot;intro_01&quot;, locale: &quot;es&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractices_rejects_an_unsupported_locale",
+        "Biozenses.Test.Unit.Infrastructure.PracticeContentStorageTests.IsContentAvailableAsync_requires_both_files_inside_the_access_root",
+        "Biozenses.Test.Unit.Infrastructure.PracticeContentStorageTests.ReadFreeAsync_rejects_paths_that_escape_the_public_root",
+        "Biozenses.Test.Unit.Infrastructure.PracticeContentStorageTests.ReadFreeAsync_returns_the_transcript_and_public_url_for_files_below_the_public_root"
+      ],
+      "artifactSha256": "abe23df50236db1d5847cabc49fcdbee421c46dc1f5fc9c498dfeb413bcd1066"
+    },
+    "after": {
+      "counts": {
+        "total": 19,
+        "executed": 19,
+        "passed": 19,
+        "failed": 0,
+        "error": 0,
+        "timeout": 0,
+        "aborted": 0,
+        "inconclusive": 0,
+        "passedButRunAborted": 0,
+        "notRunnable": 0,
+        "notExecuted": 0,
+        "disconnected": 0,
+        "warning": 0,
+        "completed": 0,
+        "inProgress": 0,
+        "pending": 0
+      },
+      "testNames": [
+        "Biozenses.Test.Integration.ApiIntegrationTests.Catalog_is_localized_and_reports_real_content_availability",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Free_content_is_available_and_unavailable_content_returns_not_found",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Invalid_or_expired_tokens_are_rejected",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Login_and_session_restore_the_registered_profile",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Premium_content_requires_an_authenticated_entitlement_and_ignores_client_claims",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Register_creates_identity_and_profile_atomically",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Register_rolls_back_identity_when_profile_persistence_fails",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Static_content_serves_only_the_public_root",
+        "Biozenses.Test.Integration.ApiIntegrationTests.Updating_preferences_preserves_the_identity_email_and_isolates_users",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPracticeContent_rejects_a_catalog_key_with_path_traversal",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_accepts_a_supported_locale_and_kebab_case_catalog_key(catalogKey: &quot;intro-01&quot;, locale: &quot;es&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_accepts_a_supported_locale_and_kebab_case_catalog_key(catalogKey: &quot;situation-before-meeting&quot;, locale: &quot;en&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_rejects_an_invalid_catalog_key_or_locale(catalogKey: &quot;Intro-01&quot;, locale: &quot;es&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_rejects_an_invalid_catalog_key_or_locale(catalogKey: &quot;intro-01&quot;, locale: &quot;pt&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractice_rejects_an_invalid_catalog_key_or_locale(catalogKey: &quot;intro_01&quot;, locale: &quot;es&quot;)",
+        "Biozenses.Test.Unit.Features.Practices.PracticeQueryValidatorTests.GetPractices_rejects_an_unsupported_locale",
+        "Biozenses.Test.Unit.Infrastructure.PracticeContentStorageTests.IsContentAvailableAsync_requires_both_files_inside_the_access_root",
+        "Biozenses.Test.Unit.Infrastructure.PracticeContentStorageTests.ReadFreeAsync_rejects_paths_that_escape_the_public_root",
+        "Biozenses.Test.Unit.Infrastructure.PracticeContentStorageTests.ReadFreeAsync_returns_the_transcript_and_public_url_for_files_below_the_public_root"
+      ],
+      "artifactSha256": "662f78ead8ab8be912bf712c53c226e60ac6c31a6157ff47680e2eb5a3640b3d"
+    },
+    "adoptionUnitTests": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "artifactSha256": "0552be899ca9be4c4a31c2a533764455f05182e70dda84e5351d58b5f3b70927"
+    }
+  },
+  "releaseBuild": {
+    "warnings": 0,
+    "errors": 0,
+    "artifactSha256": "226ba4b19203fd8aea7049abd99222c1bd634d91d0802f0dbb5a843caf56cb90",
+    "configuration": "Release",
+    "target": "net8.0",
+    "sdk": "10.0.401"
+  },
+  "comparison": {
+    "preAdoption": {
+      "publicApiParity": true,
+      "semanticParity": true,
+      "structuralChecks": 45
+    },
+    "postAdoption": {
+      "publicApiParity": true,
+      "semanticParity": true,
+      "structuralChecks": 45,
+      "textualIdentical": 5
+    }
+  },
+  "commandTrials": [
+    {
+      "entry": "biozenses-api/scripts/Modelgen.ps1",
+      "mode": "CheckApplication",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "pass": true
+    },
+    {
+      "entry": "tools/modelgen.ps1",
+      "mode": "CheckApplication",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "pass": true
+    },
+    {
+      "entry": "tools/modelgen.ps1",
+      "mode": "Plan",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "pass": true
+    },
+    {
+      "entry": "tools/modelgen.ps1",
+      "mode": "Rollback",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "pass": true
+    },
+    {
+      "entry": "biozenses-api/scripts/Modelgen.ps1",
+      "mode": "CheckApplication",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "entry": "tools/modelgen.ps1",
+      "mode": "CheckApplication",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "entry": "tools/modelgen.ps1",
+      "mode": "Plan",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "pass": true
+    },
+    {
+      "entry": "tools/modelgen.ps1",
+      "mode": "Rollback",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "pass": true
+    }
+  ],
+  "rollbackTrial": {
+    "mode": "Rollback",
+    "entry": "workspace tools/modelgen.ps1",
+    "powershell": "5.1",
+    "adoptionId": "bd58c307-4b5d-40f7-ac31-3890fe345532",
+    "exitCode": 0,
+    "originalApplicationFilesRestored": 67,
+    "ownerRestoredToAbsent": true
+  },
+  "idempotentApply": {
+    "code": "UNCHANGED",
+    "id": null,
+    "changedFiles": 0
+  },
+  "workspaceVerification": {
+    "commands": [
+      "npm ci --prefer-offline --no-audit",
+      "npm run validate"
+    ],
+    "exitCodes": [
+      0,
+      0
+    ],
+    "markdownFiles": 43,
+    "identifiedArtifacts": 28,
+    "whitespace": {
+      "result": "pass",
+      "newlyAuthoredFiles": 70
+    },
+    "attribution": "Executed tool outputs on 2026-10-05 after final metadata/spec changes; no package changes."
+  },
+  "recoveredFailures": [
+    {
+      "id": "509e7f23-a6ca-4c84-a39d-184600a32c34",
+      "status": "rolled_back",
+      "reason": "Restricted initial solution build returned exit 1 with zero C# diagnostics; independent build passed."
+    },
+    {
+      "id": "8ac2817a-2bc4-40df-a766-bf20cbd30b0c",
+      "status": "rolled_back",
+      "reason": "Restricted VSTest/testhost IPC failed to connect after 90 seconds. Nonrestricted local execution passed."
+    }
+  ],
+  "claims": {
+    "exactlyFiveAdoptedFiles": true,
+    "manualAndUnrelatedApplicationSourcesUnchanged": true,
+    "databaseAndFrontendUntouched": true,
+    "safeOwnershipRecoveryTested": true,
+    "powershell5BackendApply": true,
+    "powershell5WorkspaceRollback": true,
+    "powershell7WorkspaceApply": true,
+    "postAdoptionVerify": true,
+    "globalRustInstalled": false,
+    "committed": false,
+    "pushed": false
+  },
+  "limitations": [
+    "Founder frontend/manual product acceptance pending",
+    "No live PostgreSQL/fresh scaffold conformance or database changes",
+    "Existing external-FK, unique-index, index-name and Identity-type gaps retained",
+    "Local pinned Windows GNU asset; no published release",
+    "Sequential file publication and guarded recovery, no concurrent-editor or filesystem-wide transaction guarantee",
+    "Initial restricted-runner failures explicitly recorded; final .NET application gates ran outside that IPC restriction"
+  ]
+}
