@@ -5,6 +5,7 @@
 
 # Local framework resolution
 /.saas/framework/
+/.saas/framework-revisions/
 /.saas/local.json
 
 # Node tooling

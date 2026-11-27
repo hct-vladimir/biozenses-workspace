@@ -1,5 +1,5 @@
 schema_version: 1
-last_updated: 2026-09-13
+last_updated: 2026-11-27
 
 product:
   id: biozenses
@@ -15,7 +15,7 @@ workspace:
 
 framework:
   id: saas-engineering-framework
-  version: 0.6.0
+  version: 0.7.0
   checkout: .saas/framework
   remote: https://github.com/hct-vladimir/saas-engineering-framework.git
   lock: framework-lock.yaml
@@ -25,6 +25,7 @@ framework:
     - STD-POSTGRESQL
     - STD-VISUAL-DESIGN
     - PROFILE-IMMERSIVE-WELLNESS
+    - STD-COMMIT-MESSAGES
   target_profiles:
     - PROFILE-DOTNET-10
 
