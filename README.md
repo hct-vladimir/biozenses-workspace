@@ -12,7 +12,7 @@ This private workspace is the product and cross-repository engineering system of
 
 ## Framework posture
 
-The workspace adopts framework `0.7.0 Draft` at immutable commit `83b5e888c4204fb39015dd0c09bbf10a63e18461`, authorized by the founder on 2026-11-27. The lock selects `PROFILE-ANGULAR-22`, `PROFILE-DOTNET-8`, `STD-POSTGRESQL`, `STD-VISUAL-DESIGN`, `PROFILE-IMMERSIVE-WELLNESS`, and `STD-COMMIT-MESSAGES` 0.1.1. The commit convention applies to all mapped repositories through the workspace agent guide. Adoption does not claim a released framework, product release approval, or full stack conformance. Angular 22 remains the frontend and .NET 8 the existing backend; .NET 10 remains a separate migration target.
+The workspace adopts framework `1.0.0` at the exact commit for `v1.0.0` recorded in [the lock](framework-lock.yaml). The lock selects `PROFILE-ANGULAR-22`, `PROFILE-DOTNET-8`, `STD-POSTGRESQL`, `STD-VISUAL-DESIGN`, `PROFILE-IMMERSIVE-WELLNESS`, and `STD-COMMIT-MESSAGES` 0.1.1. The commit convention applies to all mapped repositories through the workspace agent guide. Product release approval and stack conformance require separate evidence. Angular 22 remains the frontend and .NET 8 the existing backend; .NET 10 remains a separate migration target.
 
 The local alias resolves to a clean checkout of the locked revision. Existing changes in the shared framework checkout are excluded. The new five-role skill workflow and commit format apply to subsequent work; already delivered specs retain their original contracts and source-attributed evidence.
 

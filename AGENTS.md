@@ -15,7 +15,7 @@ Biozenses (BZS) is an independently secured product workspace coordinating `bioz
 - Use stable BZS IDs: `PE-BZS-NNN`, `TS-BZS-NNN`, `CI-BZS-NNN`, and `ISS-BZS-NNN`.
 - The framework alias is `.saas/framework`; never put a physical checkout path in tracked workspace or repository documentation.
 - Angular 22 is adopted; .NET 8 remains the existing backend posture. This workspace does not claim full profile conformance from adoption alone.
-- Framework 0.7.0 is adopted at the immutable revision in `framework-lock.yaml`; its Draft status is not release approval. Existing delivered specs retain their historical governing revision and evidence.
+- Framework 1.0.0 is adopted at the immutable revision in `framework-lock.yaml`. Product release approval remains separate. Existing delivered specs retain their historical governing revision and evidence.
 - All repositories mapped in `workspace-registry.yaml` inherit `STD-COMMIT-MESSAGES` 0.1.1 through [the locked framework](.saas/framework/standards/governance/COMMIT_MESSAGE_STANDARD.md). Use English Conventional Commits and the applicable Technical-Spec/Product-Spec trailers.
 - Preserve independent Git boundaries and unrelated working-tree changes. Never stage nested repositories from this workspace.
 - Never commit or push unless explicitly requested. Secret changes, destructive database operations, production actions, and paid provider calls require explicit human approval.
